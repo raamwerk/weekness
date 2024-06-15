@@ -1,0 +1,15 @@
+@import "globals";
+@import "bootstrap/scss/bootstrap";
+@import "https://fonts.googleapis.com/css2?family=Condiment&family=Grape+Nuts&display=swap";
+
+.font-display {
+  font-family: "Condiment", cursive;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.font-writing {
+  font-family: "Grape Nuts", cursive;
+  font-weight: 400;
+  font-style: normal;
+}
