@@ -3,22 +3,50 @@
   flex-direction: column;
 }
 
-.list-group {
-  flex: 1;
+nav button {
+  font-size: 1.5rem;
+  text-decoration: none;
 }
 
-.list-group-item {
-  height: calc(100% / 7);
+.list-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+
+  .list-group-item {
+    flex: 1;
+    display: flex;
+    gap: 1rem;
+    padding: 0 0.25rem;
+  }
 }
 
 .day-label {
-  width: 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.5rem;
+  width: 3rem;
+
+  .day-of-week,
+  .date {
+    text-wrap: nowrap;
+  }
 }
 
-textarea.form-control {
-  padding: 1rem;
-  resize: none;
-  border: none;
-  box-shadow: none;
-  outline: none;
+.day-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  textarea {
+    flex: 1;
+    font-size: 1.25rem;
+    field-sizing: content; // experimental; only supported on chromium browsers
+    padding: 0;
+    resize: none;
+    border: none;
+    box-shadow: none;
+    outline: none;
+  }
 }

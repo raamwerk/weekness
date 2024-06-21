@@ -4,5 +4,8 @@
             "style": "scss",
             "externalTemplate": true
         }
-    }
+    },
+    "scss.lint.validProperties": [
+        "field-sizing"
+    ]
 }

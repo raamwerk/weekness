@@ -1,28 +1,30 @@
 <nav class="d-flex justify-content-between align-items-center">
-  <button type="button" class="btn btn-link fs-1" (click)="onClickNavigate(-1)">
+  <button type="button" class="btn btn-link" (click)="onClickNavigate(-1)">
     <fa-icon [icon]="icons.faChevronLeft" />
   </button>
-  <button class="btn btn-link fs-1 font-display-2">
+  <button class="btn btn-link year week">
     {{ +firstDay() | date:'YYYY' }}
     W{{ +firstDay() | date:'w' }}
   </button>
-  <button type="button" class="btn btn-link fs-1" (click)="onClickNavigate(+1)">
+  <button type="button" class="btn btn-link" (click)="onClickNavigate(+1)">
     <fa-icon [icon]="icons.faChevronRight" />
   </button>
 </nav>
 
 <div class="list-days list-group list-group-flush">
   @for (day of days(); track $index) {
-  <div class="list-group-item d-flex">
-    <div class="d-flex flex-column justify-content-center align-items-center day-label">
-      <div class="font-display-2 fs-1">
+  <div class="list-group-item">
+    <div class="day-label">
+      <div class="day-of-week">
         {{ +day | date:'EEE' }}
       </div>
-      <div class="font-display-1 fs-2">
+      <div class="date">
         {{ +day | date:'d-M' }}
       </div>
     </div>
-    <textarea class="form-control font-writing fs-2"></textarea>
+    <div class="day-content">
+      <textarea class="form-control"></textarea>
+    </div>
   </div>
   }
 </div>
