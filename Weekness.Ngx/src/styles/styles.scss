@@ -1,8 +1,6 @@
 @import "globals";
 @import "bootstrap/scss/bootstrap";
-@import "https://fonts.googleapis.com/css2?family=Rancho&family=Grape+Nuts&family=Love+Ya+Like+A+Sister&display=swap";
-
-// Love Ya Like a Sister is ook een leuke font, maar zie ik nog geen gebruik voor
+@import "https://fonts.googleapis.com/css2?family=Rancho&family=Caveat&family=Nanum+Brush+Script&family=Rancho&family=Love+Ya+Like+A+Sister&display=swap";
 
 .date {
   font-family: "Rancho", cursive;
@@ -15,5 +13,7 @@
 }
 
 .day-content {
-  font-family: "Grape Nuts", cursive;
+  font-family: "Caveat", cursive;
+  // font-family: "Nanum Brush Script", cursive;
+  // font-family: "Rancho", cursive;
 }
