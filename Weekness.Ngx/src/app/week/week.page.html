@@ -22,9 +22,16 @@
         {{ +day | date:'d-M' }}
       </div>
     </div>
-    <div class="day-content">
-      <textarea class="form-control"></textarea>
+    @if (dayData(); as dayData) {
+    <form class="day-content" (submit)="onSubmitContent(dayData[$index], ngModel)">
+      <textarea class="form-control" name="content" #ngModel="ngModel" [(ngModel)]="dayData[$index].content"
+        (blur)="onSubmitContent(dayData[$index], ngModel)"></textarea>
+    </form>
+    } @else {
+    <div class="day-content justify-content-center">
+      <wx-spinner />
     </div>
+    }
   </div>
   }
 </div>

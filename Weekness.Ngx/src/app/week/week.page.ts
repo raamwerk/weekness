@@ -1,14 +1,20 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, numberAttribute } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, input, numberAttribute, signal } from '@angular/core';
+import { toObservable } from '@angular/core/rxjs-interop';
+import { NgModel } from '@angular/forms';
 import { Router } from '@angular/router';
 import { faChevronLeft, faChevronRight } from '@fortawesome/free-solid-svg-icons';
 import { DateTime } from 'luxon';
+import { filter, firstValueFrom, map } from 'rxjs';
+import { SpinnerComponent } from '../@core/components/spinner/spinner.component';
+import { Day } from '../@core/models/day';
+import { DayService } from '../@core/services/day.service';
 import { SharedModule } from '../@core/shared.module';
 import { createRange } from '../@core/util/util';
 
 @Component({
   selector: 'wx-week-page',
   standalone: true,
-  imports: [SharedModule],
+  imports: [SharedModule, SpinnerComponent],
   templateUrl: './week.page.html',
   styleUrl: './week.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -16,6 +22,7 @@ import { createRange } from '../@core/util/util';
 export class WeekPage {
 
   private readonly router = inject(Router);
+  private readonly dayService = inject(DayService);
 
   readonly year = input.required({ transform: numberAttribute });
   readonly week = input.required({ transform: numberAttribute });
@@ -27,12 +34,44 @@ export class WeekPage {
 
   protected readonly days = computed(() => createRange(7)
     .map(i => this.firstDay().plus({ days: i })));
+  protected readonly dayData = signal<Day[] | null>(null);
+  protected readonly isSaving = signal(false);
 
   protected readonly icons = { faChevronLeft, faChevronRight };
+
+
+  constructor() {
+    effect(this.refreshWeek.bind(this), { allowSignalWrites: true });
+  }
 
   protected onClickNavigate(delta: number): void {
     const { weekYear, weekNumber } = this.firstDay().plus({ weeks: delta });
     this.router.navigate([weekYear, weekNumber]);
+  }
+
+  protected async onSubmitContent(day: Day, ngModel: NgModel): Promise<void> {
+    if (ngModel.pristine) return;
+    if (this.isSaving()) await this.untilSavingIsDone();
+    if (ngModel.pristine) return;
+    this.saveDay(day, ngModel);
+  }
+
+  private untilSavingIsDone(): Promise<void> {
+    return firstValueFrom(toObservable(this.isSaving).pipe(filter(v => v === false), map(() => { })));
+  }
+
+  private async saveDay(day: Day, ngModel: NgModel): Promise<void> {
+    this.isSaving.set(true);
+    const obs = this.dayService.saveDay(day);
+    const result = await firstValueFrom(obs);
+    ngModel.control.markAsPristine();
+    ngModel.control.markAsUntouched();
+    this.isSaving.set(false);
+  }
+
+  private async refreshWeek(): Promise<void> {
+    this.dayData.set(null);
+    this.dayData.set(await firstValueFrom(this.dayService.getWeek(this.year(), this.week())));
   }
 
 }

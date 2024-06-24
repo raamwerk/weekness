@@ -10,4 +10,8 @@
     <PackageReference Include="Microsoft.AspNetCore.SpaServices.Extensions" Version="8.0.6" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Weekness.Data\Weekness.Data.csproj" />
+  </ItemGroup>
+
 </Project>
