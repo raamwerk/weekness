@@ -39,7 +39,6 @@ export class WeekPage {
 
   protected readonly icons = { faChevronLeft, faChevronRight };
 
-
   constructor() {
     effect(this.refreshWeek.bind(this), { allowSignalWrites: true });
   }

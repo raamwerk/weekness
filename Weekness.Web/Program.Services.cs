@@ -10,6 +10,8 @@ public static class ProgramServices
         var configuration = builder.Configuration;
         var services = builder.Services;
 
+        services.Configure<WeeknessOptions>(configuration.GetSection("Weekness"));
+
         services.AddAuthorization();
         services.AddControllers();
 
@@ -24,6 +26,7 @@ public static class ProgramServices
         ));
 
         services.AddScoped(p => p.GetRequiredService<CosmosClient>().GetDatabase("baakman").GetContainer("weekness"));
+        services.AddScoped<Cryptor>();
         services.AddScoped<DayService>();
     }
 
