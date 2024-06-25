@@ -32,6 +32,7 @@ export class WeekPage {
     weekNumber: this.week(),
   }));
 
+  protected readonly today = signal(DateTime.now().startOf('day'));
   protected readonly days = computed(() => createRange(7)
     .map(i => this.firstDay().plus({ days: i })));
   protected readonly dayData = signal<Day[] | null>(null);
@@ -46,6 +47,10 @@ export class WeekPage {
   protected onClickNavigate(delta: number): void {
     const { weekYear, weekNumber } = this.firstDay().plus({ weeks: delta });
     this.router.navigate([weekYear, weekNumber]);
+  }
+
+  protected onClickTitle(): void {
+    this.router.navigate(['/']);
   }
 
   protected async onSubmitContent(day: Day, ngModel: NgModel): Promise<void> {
