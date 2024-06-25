@@ -10,7 +10,7 @@ steps:
     command: publish
     publishWebProjects: false
     projects: Weekness.Web/Weekness.Web.csproj
-    arguments: -c Release -o 
+    arguments: -c Release -o $(Build.ArtifactStagingDirectory)
   displayName: Build to ZIP archive
     
 - task: AzureRmWebAppDeployment@4
