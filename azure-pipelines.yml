@@ -17,8 +17,7 @@ steps:
   inputs:
     ConnectionType: 'AzureRM'
     azureSubscription: 'Azure subscription(00000000-0000-0000-0000-000000000000)'
-    appType: 'webAppLinux'
+    appType: 'webApp'
     WebAppName: 'weekness'
     packageForLinux: '$(Build.ArtifactStagingDirectory)/**/*.zip'
   displayName: Deploy Web App
-
