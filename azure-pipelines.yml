@@ -1,0 +1,24 @@
+trigger:
+- main
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+- task: DotNetCoreCLI@2
+  inputs:
+    command: publish
+    publishWebProjects: false
+    projects: Weekness.Web/Weekness.Web.csproj
+    arguments: -c Release -o 
+  displayName: Build to ZIP archive
+    
+- task: AzureRmWebAppDeployment@4
+  inputs:
+    ConnectionType: 'AzureRM'
+    azureSubscription: 'Azure subscription(00000000-0000-0000-0000-000000000000)'
+    appType: 'webAppLinux'
+    WebAppName: 'weekness'
+    packageForLinux: '$(Build.ArtifactStagingDirectory)/**/*.zip'
+  displayName: Deploy Web App
+
