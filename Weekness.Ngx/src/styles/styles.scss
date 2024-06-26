@@ -2,6 +2,10 @@
 @import "bootstrap/scss/bootstrap";
 @import "https://fonts.googleapis.com/css2?family=Rancho&family=Caveat&family=Nanum+Brush+Script&family=Rancho&family=Love+Ya+Like+A+Sister&display=swap";
 
+html {
+  overscroll-behavior: none;
+}
+
 .date {
   font-family: "Rancho", cursive;
 }

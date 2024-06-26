@@ -28,6 +28,10 @@ import { createRange } from '../@core/util/util';
   templateUrl: './week.page.html',
   styleUrl: './week.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    '(panleft)': `onNavigate(+1)`,
+    '(panright)': `onNavigate(-1)`,
+  },
 })
 export class WeekPage {
   private readonly router = inject(Router);
@@ -56,7 +60,7 @@ export class WeekPage {
     effect(this.refreshWeek.bind(this), { allowSignalWrites: true });
   }
 
-  protected onClickNavigate(delta: number): void {
+  protected onNavigate(delta: number): void {
     const { weekYear, weekNumber } = this.firstDay().plus({ weeks: delta });
     this.router.navigate([weekYear, weekNumber]);
   }
