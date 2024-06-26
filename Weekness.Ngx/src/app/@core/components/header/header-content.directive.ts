@@ -6,15 +6,16 @@ import { HeaderContentStore } from './header-content.store';
   standalone: true,
 })
 export class HeaderContentDirective {
-
   private readonly store = inject(HeaderContentStore);
   readonly template = inject(TemplateRef);
 
   constructor() {
-    effect(onCleanup => {
-      this.store.add(this);
-      onCleanup(() => this.store.remove(this));
-    }, { allowSignalWrites: true });
+    effect(
+      (onCleanup) => {
+        this.store.add(this);
+        onCleanup(() => this.store.remove(this));
+      },
+      { allowSignalWrites: true },
+    );
   }
-
 }

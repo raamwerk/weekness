@@ -7,7 +7,6 @@ import { Day } from '../models/day';
   providedIn: 'root',
 })
 export class DayService {
-
   private readonly http = inject(HttpClient);
 
   getWeek(year: number, week: number): Observable<Day[]> {
@@ -18,5 +17,4 @@ export class DayService {
     const { year, week, weekDay } = day;
     return this.http.put<Day>(`api/years/${year}/weeks/${week}/days/${weekDay}`, day);
   }
-
 }

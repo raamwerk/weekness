@@ -11,7 +11,5 @@ import { HeaderContentStore } from './header-content.store';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HeaderComponent {
-
   protected readonly store = inject(HeaderContentStore);
-
 }

@@ -14,7 +14,7 @@ export class ProviderBuilder<T> {
   constructor(
     public readonly token: Type<T> | AbstractType<T> | InjectionToken<T>,
     public readonly multi = false,
-  ) { }
+  ) {}
 
   useClass(type: Type<T>): ClassProvider {
     return { provide: this.token, useClass: type, multi: this.multi };

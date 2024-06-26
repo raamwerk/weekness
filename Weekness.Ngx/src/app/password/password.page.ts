@@ -16,7 +16,6 @@ import { AppStore } from '../app.store';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PasswordPage {
-
   private readonly router = inject(Router);
   private readonly app = inject(AppStore);
   private readonly authService = inject(AuthService);
@@ -35,5 +34,4 @@ export class PasswordPage {
       window.alert('Fout');
     }
   }
-
 }

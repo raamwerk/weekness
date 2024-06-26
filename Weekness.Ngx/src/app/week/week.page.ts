@@ -1,4 +1,13 @@
-import { ChangeDetectionStrategy, Component, computed, effect, inject, input, numberAttribute, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  effect,
+  inject,
+  input,
+  numberAttribute,
+  signal,
+} from '@angular/core';
 import { toObservable } from '@angular/core/rxjs-interop';
 import { NgModel } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -21,21 +30,23 @@ import { createRange } from '../@core/util/util';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class WeekPage {
-
   private readonly router = inject(Router);
   private readonly dayService = inject(DayService);
 
   readonly year = input.required({ transform: numberAttribute });
   readonly week = input.required({ transform: numberAttribute });
 
-  protected readonly firstDay = computed(() => DateTime.fromObject({
-    weekYear: this.year(),
-    weekNumber: this.week(),
-  }));
+  protected readonly firstDay = computed(() =>
+    DateTime.fromObject({
+      weekYear: this.year(),
+      weekNumber: this.week(),
+    }),
+  );
 
   protected readonly today = signal(DateTime.now().startOf('day'));
-  protected readonly days = computed(() => createRange(7)
-    .map(i => this.firstDay().plus({ days: i })));
+  protected readonly days = computed(() =>
+    createRange(7).map((i) => this.firstDay().plus({ days: i })),
+  );
   protected readonly dayData = signal<Day[] | null>(null);
   protected readonly isSaving = signal(false);
 
@@ -62,7 +73,12 @@ export class WeekPage {
   }
 
   private untilSavingIsDone(): Promise<void> {
-    return firstValueFrom(toObservable(this.isSaving).pipe(filter(v => v === false), map(() => { })));
+    return firstValueFrom(
+      toObservable(this.isSaving).pipe(
+        filter((v) => v === false),
+        map(() => {}),
+      ),
+    );
   }
 
   private async saveDay(day: Day, ngModel: NgModel): Promise<void> {
@@ -78,5 +94,4 @@ export class WeekPage {
     this.dayData.set(null);
     this.dayData.set(await firstValueFrom(this.dayService.getWeek(this.year(), this.week())));
   }
-
 }

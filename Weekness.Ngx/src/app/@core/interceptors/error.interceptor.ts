@@ -9,13 +9,13 @@ export function errorInterceptor(): HttpInterceptorFn {
     const app = inject(AppStore);
     const router = inject(Router);
     return next(req).pipe(
-      catchError(err => {
+      catchError((err) => {
         if (err instanceof HttpErrorResponse && err.status === HttpStatusCode.Unauthorized) {
           app.authToken.set('');
           router.navigate(['/'], { replaceUrl: true });
         }
         return throwError(() => err);
-      })
+      }),
     );
   };
 }

@@ -12,9 +12,7 @@ import { APP_ANIMATIONS } from './app.animations';
   animations: APP_ANIMATIONS,
 })
 export class AppComponent {
-
   getState(outlet: RouterOutlet): string {
     return outlet.isActivated ? outlet.activatedRoute.snapshot.url.join('') : '';
   }
-
 }

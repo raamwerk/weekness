@@ -9,4 +9,4 @@ import { SharedModule } from '../../shared.module';
   styleUrl: './spinner.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class SpinnerComponent { }
+export class SpinnerComponent {}

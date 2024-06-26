@@ -1,11 +1,23 @@
 {
-    "angular-schematics.schematicsDefaultOptions": {
-        "angular-*": {
-            "style": "scss",
-            "externalTemplate": true
-        }
-    },
-    "scss.lint.validProperties": [
-        "field-sizing"
-    ]
+  "angular-schematics.schematicsDefaultOptions": {
+    "angular-*": {
+      "style": "scss",
+      "externalTemplate": true
+    }
+  },
+  "scss.lint.validProperties": [
+    "field-sizing"
+  ],
+  "[typescript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true,
+  },
+  "[html]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true,
+  },
+  "[scss]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true,
+  },
 }
