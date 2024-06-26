@@ -5,6 +5,8 @@
     "start": "npm i && ng serve",
     "build": "npm i && ng build",
     "test": "npm i && ng test",
+    "lint": "ng lint",
+    "lint:fix": "ng lint --fix",
     "format": "prettier ./src/**/* -w"
   },
   "private": true,
@@ -32,6 +34,8 @@
     "@angular/compiler-cli": "^18.0.4",
     "@types/jasmine": "~5.1.0",
     "@types/luxon": "^3.4.2",
+    "angular-eslint": "18.0.1",
+    "eslint": "^9.3.0",
     "eslint-config-prettier": "^9.1.0",
     "jasmine-core": "~5.1.0",
     "karma": "~6.4.0",
@@ -40,6 +44,7 @@
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.1.0",
     "prettier": "^3.3.2",
-    "typescript": "~5.4.2"
+    "typescript": "~5.4.2",
+    "typescript-eslint": "8.0.0-alpha.20"
   }
 }

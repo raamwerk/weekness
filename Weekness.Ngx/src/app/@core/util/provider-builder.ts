@@ -45,9 +45,7 @@ function _provideMulti<T>(
 
 export interface ProvideFunction {
   <T>(token: Type<T> | AbstractType<T> | InjectionToken<T>): ProviderBuilder<T>;
-  multi: {
-    <T>(token: Type<T> | AbstractType<T> | InjectionToken<T[]>): ProviderBuilder<T>;
-  };
+  multi: <T>(token: Type<T> | AbstractType<T> | InjectionToken<T[]>) => ProviderBuilder<T>;
 }
 
 export const provide = _provide as ProvideFunction;

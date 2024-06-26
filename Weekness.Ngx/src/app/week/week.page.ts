@@ -13,7 +13,7 @@ import { NgModel } from '@angular/forms';
 import { Router } from '@angular/router';
 import { faChevronLeft, faChevronRight } from '@fortawesome/free-solid-svg-icons';
 import { DateTime } from 'luxon';
-import { filter, firstValueFrom, map } from 'rxjs';
+import { filter, firstValueFrom } from 'rxjs';
 import { HeaderContentDirective } from '../@core/components/header/header-content.directive';
 import { SpinnerComponent } from '../@core/components/spinner/spinner.component';
 import { Day } from '../@core/models/day';
@@ -72,19 +72,14 @@ export class WeekPage {
     this.saveDay(day, ngModel);
   }
 
-  private untilSavingIsDone(): Promise<void> {
-    return firstValueFrom(
-      toObservable(this.isSaving).pipe(
-        filter((v) => v === false),
-        map(() => {}),
-      ),
-    );
+  private untilSavingIsDone(): Promise<unknown> {
+    return firstValueFrom(toObservable(this.isSaving).pipe(filter((v) => v === false)));
   }
 
   private async saveDay(day: Day, ngModel: NgModel): Promise<void> {
     this.isSaving.set(true);
     const obs = this.dayService.saveDay(day);
-    const result = await firstValueFrom(obs);
+    await firstValueFrom(obs);
     ngModel.control.markAsPristine();
     ngModel.control.markAsUntouched();
     this.isSaving.set(false);
