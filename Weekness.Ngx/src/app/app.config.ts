@@ -11,8 +11,8 @@ import { provideServiceWorker } from '@angular/service-worker';
 import { authInterceptor } from './@core/interceptors/auth.interceptor';
 import { errorInterceptor } from './@core/interceptors/error.interceptor';
 import { NeverReuseStrategy } from './@core/util/never-reuse-strategy';
+import { provideHammerGestures } from './@core/util/provide-hammer-gestures';
 import { provide } from './@core/util/provider-builder';
-import { provideHammerGestures } from './@core/util/util';
 import { routes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
