@@ -1,9 +1,11 @@
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { ApplicationConfig, LOCALE_ID, isDevMode, provideZoneChangeDetection } from '@angular/core';
-import { provideRouter, withComponentInputBinding } from '@angular/router';
+import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
+import { RouteReuseStrategy, provideRouter, withComponentInputBinding } from '@angular/router';
 import { provideServiceWorker } from '@angular/service-worker';
 import { authInterceptor } from './@core/interceptors/auth.interceptor';
 import { errorInterceptor } from './@core/interceptors/error.interceptor';
+import { AppRouteReuseStrategy } from './@core/util/app-route-reuse-strategy';
 import { provide } from './@core/util/provider-builder';
 import { routes } from './app.routes';
 
@@ -11,7 +13,9 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provide(LOCALE_ID).useValue('nl'),
     provideZoneChangeDetection({ eventCoalescing: true }),
+    provideAnimationsAsync(),
     provideRouter(routes, withComponentInputBinding()),
+    provide(RouteReuseStrategy).useClass(AppRouteReuseStrategy),
     provideHttpClient(withInterceptors([
       errorInterceptor(),
       authInterceptor(),

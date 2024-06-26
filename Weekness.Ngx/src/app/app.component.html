@@ -1,5 +1,5 @@
-<header></header>
-<main>
-  <router-outlet />
+<header wxHeader></header>
+<main [@pageSlide]="getState(outlet)">
+  <router-outlet #outlet="outlet" />
 </main>
 <footer></footer>

@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 import { faChevronLeft, faChevronRight } from '@fortawesome/free-solid-svg-icons';
 import { DateTime } from 'luxon';
 import { filter, firstValueFrom, map } from 'rxjs';
+import { HeaderContentDirective } from '../@core/components/header/header-content.directive';
 import { SpinnerComponent } from '../@core/components/spinner/spinner.component';
 import { Day } from '../@core/models/day';
 import { DayService } from '../@core/services/day.service';
@@ -14,7 +15,7 @@ import { createRange } from '../@core/util/util';
 @Component({
   selector: 'wx-week-page',
   standalone: true,
-  imports: [SharedModule, SpinnerComponent],
+  imports: [SharedModule, SpinnerComponent, HeaderContentDirective],
   templateUrl: './week.page.html',
   styleUrl: './week.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
