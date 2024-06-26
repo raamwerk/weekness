@@ -10,7 +10,7 @@ import { RouteReuseStrategy, provideRouter, withComponentInputBinding } from '@a
 import { provideServiceWorker } from '@angular/service-worker';
 import { authInterceptor } from './@core/interceptors/auth.interceptor';
 import { errorInterceptor } from './@core/interceptors/error.interceptor';
-import { AppRouteReuseStrategy } from './@core/util/app-route-reuse-strategy';
+import { NeverReuseStrategy } from './@core/util/never-reuse-strategy';
 import { provide } from './@core/util/provider-builder';
 import { provideHammerGestures } from './@core/util/util';
 import { routes } from './app.routes';
@@ -22,7 +22,7 @@ export const appConfig: ApplicationConfig = {
     provideAnimationsAsync(),
     provideHammerGestures(),
     provideRouter(routes, withComponentInputBinding()),
-    provide(RouteReuseStrategy).useClass(AppRouteReuseStrategy),
+    provide(RouteReuseStrategy).useClass(NeverReuseStrategy),
     provideHttpClient(withInterceptors([errorInterceptor(), authInterceptor()])),
     provideServiceWorker('ngsw-worker.js', {
       enabled: !isDevMode(),
