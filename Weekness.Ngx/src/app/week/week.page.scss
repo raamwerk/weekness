@@ -38,10 +38,16 @@ nav {
   .day-of-week,
   .date {
     text-wrap: nowrap;
+    .hyphen {
+      font-family: "Rancho", cursive;
+    }
   }
 }
 
 .day-content {
+  font-family: "Caveat", cursive;
+  // font-family: "Nanum Brush Script", cursive;
+  // font-family: "Rancho", cursive;
   flex: 1;
   display: flex;
   align-items: center;

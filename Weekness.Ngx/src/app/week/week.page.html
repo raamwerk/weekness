@@ -19,7 +19,7 @@
           {{ +day | date: "EEE" }}
         </div>
         <div class="date">
-          {{ +day | date: "d-M" }}
+          {{ +day | date: "d" }}<span class="hyphen">-</span>{{ +day | date: "M" }}
         </div>
       </div>
       @if (dayData(); as dayData) {

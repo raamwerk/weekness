@@ -12,7 +12,9 @@ import { APP_ANIMATIONS } from './app.animations';
   animations: APP_ANIMATIONS,
 })
 export class AppComponent {
-  getState(outlet: RouterOutlet): string {
-    return outlet.isActivated ? outlet.activatedRoute.snapshot.url.join('') : '';
+  getRouteValue(outlet: RouterOutlet): string {
+    if (!outlet.isActivated) return '0';
+    const [year, month] = outlet.activatedRoute.snapshot.url.map(Number);
+    return String(year * 100 + month);
   }
 }

@@ -4,20 +4,5 @@
 
 html {
   overscroll-behavior: none;
-}
-
-.date {
-  font-family: "Rancho", cursive;
-}
-
-.year,
-.week,
-.day-of-week {
-  font-family: "Love Ya Like A Sister", cursive;
-}
-
-.day-content {
-  font-family: "Caveat", cursive;
-  // font-family: "Nanum Brush Script", cursive;
-  // font-family: "Rancho", cursive;
+  --bs-body-font-family: "Love Ya Like A Sister", cursive;
 }

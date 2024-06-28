@@ -7,19 +7,23 @@ import {
   input,
   numberAttribute,
   signal,
+  untracked,
 } from '@angular/core';
 import { toObservable } from '@angular/core/rxjs-interop';
 import { NgModel } from '@angular/forms';
 import { Router } from '@angular/router';
 import { faChevronLeft, faChevronRight } from '@fortawesome/free-solid-svg-icons';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { DateTime } from 'luxon';
 import { filter, firstValueFrom } from 'rxjs';
 import { HeaderContentDirective } from '../@core/components/header/header-content.directive';
 import { SpinnerComponent } from '../@core/components/spinner/spinner.component';
+import { ModalManager } from '../@core/helpers/modal-manager';
 import { Day } from '../@core/models/day';
 import { DayService } from '../@core/services/day.service';
 import { SharedModule } from '../@core/shared.module';
 import { createRange } from '../@core/util/util';
+import { WEEK_MENU_MODAL_OPTIONS, WeekMenuModal } from './week-menu-modal/week-menu.modal';
 
 @Component({
   selector: 'wx-week-page',
@@ -35,10 +39,13 @@ import { createRange } from '../@core/util/util';
 })
 export class WeekPage {
   private readonly router = inject(Router);
+  private readonly ngbModal = inject(NgbModal);
+  private readonly modalManager = inject(ModalManager);
   private readonly dayService = inject(DayService);
 
   readonly year = input.required({ transform: numberAttribute });
   readonly week = input.required({ transform: numberAttribute });
+  /** @queryParam */ readonly calendar = input<string>();
 
   protected readonly firstDay = computed(() =>
     DateTime.fromObject({
@@ -58,6 +65,7 @@ export class WeekPage {
 
   constructor() {
     effect(this.refreshWeek.bind(this), { allowSignalWrites: true });
+    effect(this.manageMenuModal.bind(this), { allowSignalWrites: true });
   }
 
   protected onNavigate(delta: number): void {
@@ -66,7 +74,8 @@ export class WeekPage {
   }
 
   protected onClickTitle(): void {
-    this.router.navigate(['/']);
+    const queryParams = { calendar: DateTime.now().toFormat('yyyy-MM') };
+    this.router.navigate([], { queryParams, queryParamsHandling: 'merge' });
   }
 
   protected async onSubmitContent(day: Day, ngModel: NgModel): Promise<void> {
@@ -92,5 +101,23 @@ export class WeekPage {
   private async refreshWeek(): Promise<void> {
     this.dayData.set(null);
     this.dayData.set(await firstValueFrom(this.dayService.getWeek(this.year(), this.week())));
+  }
+
+  private manageMenuModal(): void {
+    const calendarValue = this.calendar();
+    untracked(() => {
+      if (calendarValue) {
+        // const [year, month] = calendarValue.split('-').map(Number);
+        /*const ref = */ this.ngbModal.open(WeekMenuModal, WEEK_MENU_MODAL_OPTIONS);
+        // const modal = ref.componentInstance as WeekMenuModal;
+        // modal.year.set(year);
+        // modal.month.set(month);
+      } else {
+        this.modalManager
+          .activeModals()
+          .find((ref) => ref.componentInstance?.constructor === WeekMenuModal)
+          ?.close();
+      }
+    });
   }
 }
