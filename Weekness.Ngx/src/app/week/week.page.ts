@@ -1,3 +1,4 @@
+import { DOCUMENT } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -38,6 +39,7 @@ import { WEEK_MENU_MODAL_OPTIONS, WeekMenuModal } from './week-menu-modal/week-m
   },
 })
 export class WeekPage {
+  private readonly document = inject(DOCUMENT);
   private readonly router = inject(Router);
   private readonly ngbModal = inject(NgbModal);
   private readonly modalManager = inject(ModalManager);
@@ -69,6 +71,9 @@ export class WeekPage {
   }
 
   protected onNavigate(delta: number): void {
+    // force blur on active element to make sure changes are saved on pan gesture
+    const { activeElement } = this.document;
+    if (activeElement instanceof HTMLElement) activeElement.blur();
     const { weekYear, weekNumber } = this.firstDay().plus({ weeks: delta });
     this.router.navigate([weekYear, weekNumber]);
   }
