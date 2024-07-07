@@ -28,6 +28,8 @@ public static class ProgramServices
         services.AddScoped(p => p.GetRequiredService<CosmosClient>().GetDatabase("baakman").GetContainer("weekness"));
         services.AddScoped<Cryptor>();
         services.AddScoped<DayService>();
+
+        services.AddHostedService<Cleaner>();
     }
 
 }
