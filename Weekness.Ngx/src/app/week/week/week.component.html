@@ -1,0 +1,27 @@
+@for (day of days(); track $index) {
+  <div class="list-group-item">
+    <div class="day-label" [class.text-primary]="+day === +today()">
+      <div class="day-of-week">
+        {{ +day | date: "EEE" }}
+      </div>
+      <div class="date">
+        {{ +day | date: "d" }}<span class="hyphen">-</span>{{ +day | date: "M" }}
+      </div>
+    </div>
+    @if (dayData(); as dayData) {
+      <form class="day-content" (submit)="onSubmitContent(dayData[$index], ngModel)">
+        <textarea
+          class="form-control"
+          name="content"
+          #ngModel="ngModel"
+          [(ngModel)]="dayData[$index].content"
+          (blur)="onSubmitContent(dayData[$index], ngModel)"
+        ></textarea>
+      </form>
+    } @else {
+      <div class="day-content justify-content-center">
+        <wx-spinner />
+      </div>
+    }
+  </div>
+}

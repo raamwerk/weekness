@@ -14,52 +14,6 @@ nav {
   }
 }
 
-.list-group {
+keen-slider {
   flex: 1;
-  display: flex;
-  flex-direction: column;
-
-  .list-group-item {
-    flex: 1;
-    display: flex;
-    gap: 1rem;
-    padding: 0 0.25rem;
-  }
-}
-
-.day-label {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  font-size: 1.5rem;
-  width: 3rem;
-
-  .day-of-week,
-  .date {
-    text-wrap: nowrap;
-    .hyphen {
-      font-family: "Rancho", cursive;
-    }
-  }
-}
-
-.day-content {
-  font-family: "Caveat", cursive;
-  // font-family: "Nanum Brush Script", cursive;
-  // font-family: "Rancho", cursive;
-  flex: 1;
-  display: flex;
-  align-items: center;
-
-  textarea {
-    flex: 1;
-    font-size: 1.35rem;
-    field-sizing: content; // experimental; only supported on chromium browsers
-    padding: 0;
-    resize: none;
-    border: none;
-    box-shadow: none;
-    outline: none;
-  }
 }
