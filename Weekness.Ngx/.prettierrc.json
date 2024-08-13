@@ -3,6 +3,7 @@
     {
       "files": "*.ts",
       "options": {
+        "arrowParens": "avoid",
         "printWidth": 100
       }
     },

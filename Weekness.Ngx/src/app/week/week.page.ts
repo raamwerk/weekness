@@ -104,7 +104,7 @@ export class WeekPage {
       } else {
         this.modalManager
           .activeModals()
-          .find((ref) => ref.componentInstance instanceof WeekMenuModal)
+          .find(ref => ref.componentInstance instanceof WeekMenuModal)
           ?.close();
       }
     });

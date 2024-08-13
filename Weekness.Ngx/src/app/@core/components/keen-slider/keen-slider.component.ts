@@ -54,7 +54,7 @@ export class KeenSliderComponent {
   }
 
   constructor() {
-    effect((onDestroy) => {
+    effect(onDestroy => {
       const options = this.options();
       untracked(() => {
         if (this._instance) {
@@ -81,7 +81,7 @@ export class KeenSliderComponent {
 
   private registerEventHandlers(): void {
     for (const hook of keenSliderHooks) {
-      this._instance!.on(hook, (i) => this[hook].emit(i));
+      this._instance!.on(hook, i => this[hook].emit(i));
     }
   }
 }

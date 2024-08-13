@@ -27,7 +27,7 @@ export class CalendarComponent {
   readonly clickDay = output<DateTime>();
 
   protected readonly dayHeaders = signal(
-    createRange(7).map((i) => DateTime.now().startOf('week').plus({ days: i })),
+    createRange(7).map(i => DateTime.now().startOf('week').plus({ days: i })),
   );
 
   protected readonly today = signal(DateTime.now().startOf('day'));

@@ -8,4 +8,4 @@ import { appConfig } from './app/app.config';
 
 registerLocaleData(NL);
 
-bootstrapApplication(AppComponent, appConfig).catch((err) => console.error(err));
+bootstrapApplication(AppComponent, appConfig).catch(err => console.error(err));

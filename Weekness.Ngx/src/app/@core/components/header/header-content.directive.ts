@@ -11,7 +11,7 @@ export class HeaderContentDirective {
 
   constructor() {
     effect(
-      (onCleanup) => {
+      onCleanup => {
         this.store.add(this);
         onCleanup(() => this.store.remove(this));
       },

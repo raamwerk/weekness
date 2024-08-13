@@ -46,7 +46,7 @@ export class WeekComponent {
 
   protected readonly today = signal(DateTime.now().startOf('day'));
   protected readonly days = computed(() =>
-    createRange(7).map((i) => this.firstDay().plus({ days: i })),
+    createRange(7).map(i => this.firstDay().plus({ days: i })),
   );
   protected readonly dayData = signal<Day[] | null>(null);
   protected readonly isSaving = signal(false);
@@ -63,7 +63,7 @@ export class WeekComponent {
   }
 
   private untilSavingIsDone(): Promise<unknown> {
-    return firstValueFrom(toObservable(this.isSaving).pipe(filter((v) => v === false)));
+    return firstValueFrom(toObservable(this.isSaving).pipe(filter(v => v === false)));
   }
 
   private async saveDay(day: Day, ngModel: NgModel): Promise<void> {
