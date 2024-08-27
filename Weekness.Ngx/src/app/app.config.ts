@@ -5,7 +5,6 @@ import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { provideServiceWorker } from '@angular/service-worker';
 import { authInterceptor } from './@core/interceptors/auth.interceptor';
 import { errorInterceptor } from './@core/interceptors/error.interceptor';
-import { provideHammerGestures } from './@core/util/provide-hammer-gestures';
 import { provide } from './@core/util/provider-builder';
 import { routes } from './app.routes';
 
@@ -15,7 +14,6 @@ export const appConfig: ApplicationConfig = {
     // provideExperimentalZonelessChangeDetection(),
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideAnimationsAsync(),
-    provideHammerGestures(),
     provideRouter(routes, withComponentInputBinding()),
     provideHttpClient(withInterceptors([errorInterceptor(), authInterceptor()])),
     provideServiceWorker('ngsw-worker.js', {

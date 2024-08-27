@@ -2,6 +2,9 @@ import { EnvironmentProviders, importProvidersFrom, makeEnvironmentProviders } f
 import { HAMMER_LOADER, HammerModule } from '@angular/platform-browser';
 import { provide } from './provider-builder';
 
+/**
+ * We are currently not using this, but we'll keep it around for now.
+ */
 export function provideHammerGestures(): EnvironmentProviders {
   return makeEnvironmentProviders([
     importProvidersFrom(HammerModule),
