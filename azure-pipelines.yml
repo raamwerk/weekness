@@ -5,6 +5,14 @@ pool:
   vmImage: ubuntu-latest
 
 steps:
+
+- script: corepack enable
+  displayName: Enable Corepack
+
+- script: yarn install
+  workingDirectory: Weekness.Ngx
+  displayName: Install frontend dependencies
+
 - task: DotNetCoreCLI@2
   inputs:
     command: publish

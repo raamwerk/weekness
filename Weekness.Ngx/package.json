@@ -1,10 +1,11 @@
 {
   "name": "weekness-ngx",
   "version": "0.0.0",
+  "packageManager": "yarn@4.4.1",
   "scripts": {
-    "start": "npm i && ng serve",
-    "build": "npm i && ng build",
-    "test": "npm i && ng test",
+    "start": "yarn && ng serve",
+    "build": "yarn && ng build",
+    "test": "yarn && ng test",
     "lint": "ng lint",
     "lint:fix": "ng lint --fix",
     "format": "prettier ./src/**/* -w"

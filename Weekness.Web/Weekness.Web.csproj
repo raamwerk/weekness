@@ -19,7 +19,7 @@
 	</ItemGroup>
 
 	<Target Name="PublishRunWebpack" AfterTargets="ComputeFilesToPublish">
-		<Exec WorkingDirectory="$(SpaRoot)" Command="npm run build" />
+		<Exec WorkingDirectory="$(SpaRoot)" Command="yarn run build" />
 
 		<ItemGroup>
 			<DistFiles Include="$(SpaRoot)dist\browser\**" />
