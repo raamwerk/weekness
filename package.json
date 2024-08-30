@@ -6,7 +6,6 @@
     "start": "yarn && ng serve",
     "build": "yarn && ng build",
     "build:analyze": "yarn && ng build --source-map=true && source-map-explorer dist/browser/*.js --no-border-checks",
-    "build:publish": "yarn && ng build && firebase deploy --only hosting",
     "test": "yarn && ng test",
     "lint": "ng lint",
     "lint:fix": "ng lint --fix",
