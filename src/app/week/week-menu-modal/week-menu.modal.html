@@ -1,0 +1,13 @@
+<div class="modal-header justify-content-end">
+  <button class="btn btn-outline-dark" (click)="onClickSignOut()">Uitloggen</button>
+</div>
+
+<div class="modal-body">
+  <wx-calendar
+    [year]="year()"
+    [month]="month()"
+    (yearChange)="updateQuery({ year: $event })"
+    (monthChange)="updateQuery({ month: $event })"
+    (clickDay)="onClickDay($event)"
+  />
+</div>

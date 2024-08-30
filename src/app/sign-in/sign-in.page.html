@@ -1,0 +1,58 @@
+<div class="container-sm">
+  <div class="text-center">
+    <div><img src="icons/android-chrome-192x192.png" width="192" height="192" alt="W" /></div>
+    <h2 class="text-primary">Weekness</h2>
+    <h4>Plan je week als een professionele planner van weken</h4>
+  </div>
+  <div class="row">
+    <div class="col"></div>
+    <div class="col-12 col-sm-8 col-md-6 col-lg-4">
+      <form #ngForm="ngForm" class="d-grid gap-2 mt-3" (submit)="onSubmit()">
+        <div class="form-floating">
+          <input
+            type="email"
+            name="email"
+            id="email"
+            class="form-control"
+            [(ngModel)]="email"
+            placeholder="E-mail"
+            required
+          />
+          <label for="email">E-mail</label>
+        </div>
+        <div class="form-floating">
+          <input
+            type="password"
+            name="password"
+            id="password"
+            class="form-control"
+            [(ngModel)]="password"
+            placeholder="Wachtwoord"
+            required
+          />
+          <label for="password">Wachtwoord</label>
+        </div>
+        <button class="btn btn-primary" [disabled]="!ngForm.valid">
+          <fa-icon class="me-1" [icon]="icons.faRightToBracket" />
+          Inloggen
+        </button>
+      </form>
+    </div>
+    <div class="col"></div>
+  </div>
+  @if (error(); as error) {
+    <div class="row mt-2">
+      <div class="col"></div>
+      <div class="col-12 col-sm-8 col-md-6 col-lg-4">
+        <div class="alert alert-danger text-center">
+          @if (error === "invalid") {
+            Inloggegevens kloppen niet!
+          } @else {
+            Inloggen is nu niet mogelijk. Probeer het later opnieuw.
+          }
+        </div>
+      </div>
+      <div class="col"></div>
+    </div>
+  }
+</div>
