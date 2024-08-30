@@ -17,3 +17,7 @@ export function createRange(
 export function instanceOf<T>(type: Type<T>): (value: unknown) => value is T {
   return (value): value is T => value instanceof type;
 }
+
+export function $with<T, R>(value: T, action: (value: T) => R): R {
+  return action(value);
+}
