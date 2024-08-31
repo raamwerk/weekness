@@ -7,6 +7,7 @@ import {
   inject,
   input,
   numberAttribute,
+  OnDestroy,
   signal,
   untracked,
   viewChild,
@@ -37,7 +38,7 @@ import { WeekComponent } from './week/week.component';
   styleUrl: './week.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class WeekPage {
+export class WeekPage implements OnDestroy {
   private readonly document = inject(DOCUMENT);
   private readonly router = inject(Router);
   private readonly ngbModal = inject(NgbModal);
@@ -69,6 +70,10 @@ export class WeekPage {
     effect(this.manageMenuModal.bind(this), { allowSignalWrites: true });
   }
 
+  ngOnDestroy(): void {
+    this.closeMenuModal();
+  }
+
   protected onNavigate(delta: number): void {
     // force blur on active element to make sure changes are saved on every navigation
     const { activeElement } = this.document;
@@ -96,16 +101,20 @@ export class WeekPage {
     this.router.navigate([], { queryParams, queryParamsHandling: 'merge' });
   }
 
+  private closeMenuModal(): void {
+    this.modalManager
+      .activeModals()
+      .find(ref => ref.componentInstance instanceof WeekMenuModal)
+      ?.close();
+  }
+
   private manageMenuModal(): void {
     const calendarValue = this.calendar();
     untracked(() => {
       if (calendarValue) {
         this.ngbModal.open(WeekMenuModal, WEEK_MENU_MODAL_OPTIONS);
       } else {
-        this.modalManager
-          .activeModals()
-          .find(ref => ref.componentInstance instanceof WeekMenuModal)
-          ?.close();
+        this.closeMenuModal();
       }
     });
   }

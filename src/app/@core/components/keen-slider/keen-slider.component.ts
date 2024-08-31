@@ -8,6 +8,7 @@ import {
   ElementRef,
   inject,
   input,
+  OnDestroy,
   output,
   untracked,
   ViewEncapsulation,
@@ -26,12 +27,10 @@ import KeenSlider, { KeenSliderHooks, KeenSliderInstance, KeenSliderOptions } fr
     class: `keen-slider`,
   },
 })
-export class KeenSliderComponent {
+export class KeenSliderComponent implements OnDestroy {
   private readonly host = inject(ElementRef).nativeElement as HTMLElement;
 
   readonly options = input<KeenSliderOptions>();
-
-  // readonly index = model(0);
 
   readonly created = output<KeenSliderInstance>();
   readonly animationEnded = output<KeenSliderInstance>();
@@ -45,7 +44,6 @@ export class KeenSliderComponent {
   readonly dragEnded = output<KeenSliderInstance>();
   readonly dragStarted = output<KeenSliderInstance>();
   readonly dragChecked = output<KeenSliderInstance>();
-  readonly destroyed = output<KeenSliderInstance>();
   readonly beforeOptionsChanged = output<KeenSliderInstance>();
 
   private _instance?: KeenSliderInstance;
@@ -56,29 +54,22 @@ export class KeenSliderComponent {
   }
 
   constructor() {
-    effect(onDestroy => {
+    effect(() => {
       const options = this.options();
       untracked(() => {
         if (this._instance) {
-          // this._instance.update(options, this.index());
+          this._instance.update(options);
         } else {
-          this._instance = new KeenSlider(this.host, { ...options /*initial: this.index()*/ });
+          this._instance = new KeenSlider(this.host, { ...options });
           this.registerEventHandlers();
         }
       });
-      onDestroy(() => this._instance?.destroy());
     });
-    // effect(() => {
-    //   const index = this.index();
-    //   untracked(() => {
-    //     if (this._instance && this._instance.track.details.rel !== index) {
-    //       this._instance.moveToIdx(index);
-    //     }
-    //   });
-    // });
-    // outputToObservable(this.slideChanged)
-    //   .pipe(takeUntilDestroyed())
-    //   .subscribe((i) => this.index.set(i.track.details.rel));
+  }
+
+  ngOnDestroy(): void {
+    this._instance?.destroy();
+    delete this._instance;
   }
 
   private registerEventHandlers(): void {
@@ -88,7 +79,7 @@ export class KeenSliderComponent {
   }
 }
 
-const keenSliderHooks: KeenSliderHooks[] = [
+const keenSliderHooks: Exclude<KeenSliderHooks, 'destroyed'>[] = [
   'created',
   'animationEnded',
   'animationStarted',
@@ -101,6 +92,5 @@ const keenSliderHooks: KeenSliderHooks[] = [
   'dragEnded',
   'dragStarted',
   'dragChecked',
-  'destroyed',
   'beforeOptionsChanged',
 ];
