@@ -1,4 +1,13 @@
-import { Type } from '@angular/core';
+import {
+  APP_INITIALIZER,
+  EnvironmentProviders,
+  inject,
+  Injector,
+  makeEnvironmentProviders,
+  runInInjectionContext,
+  Type,
+} from '@angular/core';
+import { Observable } from 'rxjs';
 
 export interface CreateRangeOptions {
   start?: number;
@@ -20,4 +29,19 @@ export function instanceOf<T>(type: Type<T>): (value: unknown) => value is T {
 
 export function $with<T, R>(value: T, action: (value: T) => R): R {
   return action(value);
+}
+
+export function provideAppInitializer(
+  initializer: () => Observable<unknown> | Promise<unknown> | void,
+): EnvironmentProviders {
+  return makeEnvironmentProviders([
+    {
+      provide: APP_INITIALIZER,
+      multi: true,
+      useFactory: () => {
+        const injector = inject(Injector);
+        return () => runInInjectionContext(injector, initializer);
+      },
+    },
+  ]);
 }

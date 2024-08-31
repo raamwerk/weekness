@@ -18,12 +18,13 @@ import {
   provideAppCheck,
   ReCaptchaEnterpriseProvider,
 } from '@angular/fire/app-check';
-import { getAuth, provideAuth } from '@angular/fire/auth';
+import { Auth, getAuth, provideAuth } from '@angular/fire/auth';
 import { getFirestore, provideFirestore } from '@angular/fire/firestore';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { provideServiceWorker } from '@angular/service-worker';
 import { provide } from './@core/util/provider-builder';
+import { provideAppInitializer } from './@core/util/util';
 import { routes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
@@ -50,6 +51,7 @@ export const appConfig: ApplicationConfig = {
       }),
     ),
     provideAuth(() => getAuth()),
+    provideAppInitializer(() => inject(Auth).authStateReady()),
     provideFirestore(() => getFirestore()),
     provideAppCheck(() => {
       if (isDevMode()) (self as any).FIREBASE_APPCHECK_DEBUG_TOKEN = true;

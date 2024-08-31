@@ -3,10 +3,10 @@ import { CanMatchFn, RedirectCommand, Router } from '@angular/router';
 import { AuthService } from '../services/auth.service';
 
 export function requireUserState(shouldBe: { authenticated: boolean }): CanMatchFn {
-  return async () => {
+  return () => {
     const router = inject(Router);
     const authService = inject(AuthService);
-    await authService.auth.authStateReady();
+    // we can assume auth state ready because of app initializer
     const userIsAuthenticated = Boolean(authService.user());
     if (
       (userIsAuthenticated && shouldBe.authenticated) ||
