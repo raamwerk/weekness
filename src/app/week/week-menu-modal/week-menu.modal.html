@@ -1,5 +1,8 @@
-<div class="modal-header justify-content-end">
-  <button class="btn btn-outline-dark" (click)="onClickSignOut()">Uitloggen</button>
+<div class="modal-header justify-content-end gap-2">
+  <button class="btn btn-contrast" (click)="colorModeManager.toggle()">
+    <fa-icon [icon]="colorModeManager.mode() === 'dark' ? icons.faMoon : icons.faSun" />
+  </button>
+  <button class="btn btn-outline-contrast" (click)="onClickSignOut()">Uitloggen</button>
 </div>
 
 <div class="modal-body">

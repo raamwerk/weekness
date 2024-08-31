@@ -7,8 +7,10 @@ import {
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
+import { faMoon, faSun } from '@fortawesome/free-solid-svg-icons';
 import { NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { DateTime } from 'luxon';
+import { ColorModeManager } from '../../@core/helpers/color-mode-manager';
 import { AuthService } from '../../@core/services/auth.service';
 import { SharedModule } from '../../@core/shared.module';
 import { CalendarComponent } from './calendar/calendar.component';
@@ -34,11 +36,12 @@ export class WeekMenuModal {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly authService = inject(AuthService);
+  protected readonly colorModeManager = inject(ColorModeManager);
 
   private readonly queryParamMap = toSignal(this.route.queryParamMap, { requireSync: true });
 
-  // readonly year = signal(DateTime.now().year);
-  // readonly month = signal(DateTime.now().month as number);
+  protected readonly icons = { faSun, faMoon };
+
   readonly year = computed(() =>
     Number(this.queryParamMap().get('calendar')?.split('-')[0] ?? DateTime.now().year),
   );

@@ -6,3 +6,25 @@ html {
   overscroll-behavior: none;
   --bs-body-font-family: "Love Ya Like A Sister", cursive;
 }
+
+body {
+  transition: background-color 222ms ease-in-out;
+}
+
+.btn-contrast {
+  [data-bs-theme="light"] & {
+    @extend .btn-dark;
+  }
+  [data-bs-theme="dark"] & {
+    @extend .btn-light;
+  }
+}
+
+.btn-outline-contrast {
+  [data-bs-theme="light"] & {
+    @extend .btn-outline-dark;
+  }
+  [data-bs-theme="dark"] & {
+    @extend .btn-outline-light;
+  }
+}

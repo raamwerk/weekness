@@ -23,6 +23,7 @@ import { getFirestore, provideFirestore } from '@angular/fire/firestore';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { provideServiceWorker } from '@angular/service-worker';
+import { ColorModeManager } from './@core/helpers/color-mode-manager';
 import { provide } from './@core/util/provider-builder';
 import { provideAppInitializer } from './@core/util/util';
 import { routes } from './app.routes';
@@ -51,7 +52,6 @@ export const appConfig: ApplicationConfig = {
       }),
     ),
     provideAuth(() => getAuth()),
-    provideAppInitializer(() => inject(Auth).authStateReady()),
     provideFirestore(() => getFirestore()),
     provideAppCheck(() => {
       if (isDevMode()) (self as any).FIREBASE_APPCHECK_DEBUG_TOKEN = true;
@@ -63,5 +63,7 @@ export const appConfig: ApplicationConfig = {
     provideAnalytics(() => getAnalytics()),
     ScreenTrackingService,
     UserTrackingService,
+    provideAppInitializer(() => inject(Auth).authStateReady()),
+    provideAppInitializer(() => void inject(ColorModeManager)),
   ],
 };
