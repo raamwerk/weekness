@@ -9,6 +9,11 @@
   display: flex;
   gap: 1rem;
   padding: 0 0.25rem;
+  transition: background-color 222ms ease-in-out;
+
+  &:focus-within {
+    background-color: var(--bs-primary-bg-subtle);
+  }
 }
 
 .day-label {
@@ -37,6 +42,7 @@
   align-items: center;
 
   textarea {
+    background-color: transparent;
     flex: 1;
     font-size: 1.35rem;
     field-sizing: content; // experimental; only supported on chromium browsers
