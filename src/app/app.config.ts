@@ -1,12 +1,23 @@
 import { provideHttpClient } from '@angular/common/http';
-import { ApplicationConfig, isDevMode, LOCALE_ID, provideZoneChangeDetection } from '@angular/core';
+import {
+  ApplicationConfig,
+  inject,
+  isDevMode,
+  LOCALE_ID,
+  provideZoneChangeDetection,
+} from '@angular/core';
 import {
   getAnalytics,
   provideAnalytics,
   ScreenTrackingService,
   UserTrackingService,
 } from '@angular/fire/analytics';
-import { initializeApp, provideFirebaseApp } from '@angular/fire/app';
+import { FirebaseApp, initializeApp, provideFirebaseApp } from '@angular/fire/app';
+import {
+  initializeAppCheck,
+  provideAppCheck,
+  ReCaptchaEnterpriseProvider,
+} from '@angular/fire/app-check';
 import { getAuth, provideAuth } from '@angular/fire/auth';
 import { getFirestore, provideFirestore } from '@angular/fire/firestore';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
@@ -40,6 +51,13 @@ export const appConfig: ApplicationConfig = {
     ),
     provideAuth(() => getAuth()),
     provideFirestore(() => getFirestore()),
+    provideAppCheck(() => {
+      if (isDevMode()) (self as any).FIREBASE_APPCHECK_DEBUG_TOKEN = true;
+      return initializeAppCheck(inject(FirebaseApp), {
+        provider: new ReCaptchaEnterpriseProvider('6Lc9DjMqAAAAAPsr0uGn9O8Tyy-gMzsmhsvQmU4a'),
+        isTokenAutoRefreshEnabled: true,
+      });
+    }),
     provideAnalytics(() => getAnalytics()),
     ScreenTrackingService,
     UserTrackingService,
