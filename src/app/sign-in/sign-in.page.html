@@ -32,7 +32,7 @@
           />
           <label for="password">Wachtwoord</label>
         </div>
-        <button class="btn btn-primary" [disabled]="!ngForm.valid">
+        <button [wxSpinner]="loading()" class="btn btn-primary" [disabled]="!ngForm.valid">
           <fa-icon class="me-1" [icon]="icons.faRightToBracket" />
           Inloggen
         </button>
