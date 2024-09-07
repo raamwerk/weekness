@@ -3,16 +3,15 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
-  effect,
   inject,
   input,
   numberAttribute,
   signal,
 } from '@angular/core';
-import { toObservable } from '@angular/core/rxjs-interop';
+import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { NgModel } from '@angular/forms';
 import { DateTime } from 'luxon';
-import { filter, firstValueFrom } from 'rxjs';
+import { combineLatest, filter, firstValueFrom, of, switchMap } from 'rxjs';
 import { SpinnerComponent } from '../../@core/components/spinner/spinner.component';
 import { Day } from '../../@core/models/day';
 import { DayService } from '../../@core/services/day.service';
@@ -48,12 +47,19 @@ export class WeekComponent {
   protected readonly days = computed(() =>
     createRange(7).map(i => this.firstDay().plus({ days: i })),
   );
-  protected readonly dayData = signal<Day[] | null>(null);
+  protected readonly dayData = toSignal(
+    combineLatest([
+      toObservable(this.year),
+      toObservable(this.week),
+      toObservable(this.disabled),
+    ]).pipe(
+      switchMap(([year, week, disabled]) =>
+        disabled ? of(null) : this.dayService.observeWeek(year, week),
+      ),
+    ),
+    { rejectErrors: true, initialValue: null },
+  );
   protected readonly isSaving = signal(false);
-
-  constructor() {
-    effect(this.refreshWeek.bind(this), { allowSignalWrites: true });
-  }
 
   protected async onSubmitContent(day: Day, ngModel: NgModel): Promise<void> {
     if (ngModel.pristine) return;
@@ -72,15 +78,5 @@ export class WeekComponent {
     ngModel.control.markAsPristine();
     ngModel.control.markAsUntouched();
     this.isSaving.set(false);
-  }
-
-  private async refreshWeek(): Promise<void> {
-    const year = this.year();
-    const week = this.week();
-    const disabled = this.disabled();
-    this.dayData.set(null);
-    if (!disabled) {
-      this.dayData.set(await this.dayService.getWeek(year, week));
-    }
   }
 }

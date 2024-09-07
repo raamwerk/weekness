@@ -2,11 +2,19 @@ import {
   APP_INITIALIZER,
   EnvironmentProviders,
   inject,
+  InjectionToken,
   Injector,
   makeEnvironmentProviders,
   runInInjectionContext,
   Type,
 } from '@angular/core';
+import {
+  collection,
+  CollectionReference,
+  DocumentData,
+  Firestore,
+  FirestoreDataConverter,
+} from '@angular/fire/firestore';
 import { Observable } from 'rxjs';
 
 export interface CreateRangeOptions {
@@ -44,4 +52,18 @@ export function provideAppInitializer(
       },
     },
   ]);
+}
+
+export function createInjectableCollection<AppModelType, DbModelType extends DocumentData>(
+  name: string,
+  converterType: Type<FirestoreDataConverter<AppModelType, DbModelType>>,
+): InjectionToken<CollectionReference<AppModelType, DbModelType>> {
+  return new InjectionToken(`InjectableCollection[${name}]`, {
+    providedIn: 'root',
+    factory: () => {
+      const firestore = inject(Firestore);
+      const converter = inject(converterType);
+      return collection(firestore, name).withConverter(converter);
+    },
+  });
 }
