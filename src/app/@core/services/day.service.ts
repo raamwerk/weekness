@@ -1,17 +1,9 @@
 import { inject, Injectable } from '@angular/core';
-import {
-  doc,
-  getDocs,
-  onSnapshot,
-  orderBy,
-  query,
-  Query,
-  setDoc,
-  where,
-} from '@angular/fire/firestore';
-import { Observable } from 'rxjs';
+import { doc, getDocs, orderBy, query, Query, setDoc, where } from '@angular/fire/firestore';
+import { map, Observable } from 'rxjs';
 import { DAYS_COLLECTION } from '../collections';
 import { Day, dayFromWeekDay } from '../models/day';
+import { observeQuery } from '../util/observe';
 import { createRange } from '../util/util';
 
 @Injectable({
@@ -27,19 +19,13 @@ export class DayService {
   }
 
   observeWeek(year: number, week: number): Observable<Day[]> {
-    return new Observable<Day[]>(subscriber => {
-      const q = this.queryWeek(year, week);
-      subscriber.add(
-        onSnapshot(q, {
-          next: snapshot => {
-            const days = snapshot.docs.map(doc => doc.data());
-            const fullWeek = this.toFullWeek(days, year, week);
-            subscriber.next(fullWeek);
-          },
-          error: err => subscriber.error(err),
-        }),
-      );
-    });
+    const q = this.queryWeek(year, week);
+    return observeQuery(q).pipe(
+      map(snapshot => {
+        const days = snapshot.docs.map(doc => doc.data());
+        return this.toFullWeek(days, year, week);
+      }),
+    );
   }
 
   async saveDay(day: Day): Promise<Day> {
