@@ -18,7 +18,6 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { DateTime } from 'luxon';
 import { HeaderContentDirective } from '../@core/components/header/header-content.directive';
 import { KeenSliderComponent } from '../@core/components/keen-slider/keen-slider.component';
-import { SpinnerComponent } from '../@core/components/spinner/spinner.component';
 import { ModalManager } from '../@core/helpers/modal-manager';
 import { SharedModule } from '../@core/shared.module';
 import { WEEK_MENU_MODAL_OPTIONS, WeekMenuModal } from './week-menu-modal/week-menu.modal';
@@ -27,13 +26,7 @@ import { WeekComponent } from './week/week.component';
 @Component({
   selector: 'wx-week-page',
   standalone: true,
-  imports: [
-    SharedModule,
-    SpinnerComponent,
-    HeaderContentDirective,
-    WeekComponent,
-    KeenSliderComponent,
-  ],
+  imports: [SharedModule, HeaderContentDirective, WeekComponent, KeenSliderComponent],
   templateUrl: './week.page.html',
   styleUrl: './week.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -75,15 +68,15 @@ export class WeekPage implements OnDestroy {
   }
 
   protected onNavigate(delta: number): void {
-    // force blur on active element to make sure changes are saved on every navigation
-    const { activeElement } = this.document;
-    if (activeElement instanceof HTMLElement) activeElement.blur();
     const current = this.keenSlider().instance.track.details.rel;
     this.keenSlider().instance.moveToIdx(current + delta);
   }
 
   protected async onSlideChanged(): Promise<void> {
     window.setTimeout(() => {
+      // force blur on active element to make sure changes are saved on every navigation
+      const { activeElement } = this.document;
+      if (activeElement instanceof HTMLElement) activeElement.blur();
       this.activeSlide.set(this.keenSlider().instance.track.details.rel);
     });
   }
