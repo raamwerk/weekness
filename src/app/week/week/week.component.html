@@ -15,7 +15,7 @@
         {{ +day | date: "d" }}<span class="hyphen">-</span>{{ +day | date: "M" }}
       </div>
     </label>
-    @if (dayData(); as dayData) {
+    @if (!isLoading() && dayData(); as dayData) {
       <form
         class="day-content"
         (submit)="onSubmitContent(dayData[$index], ngModel)"

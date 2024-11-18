@@ -11,7 +11,7 @@ import {
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { NgModel } from '@angular/forms';
 import { DateTime } from 'luxon';
-import { combineLatest, filter, firstValueFrom, of, switchMap } from 'rxjs';
+import { combineLatest, filter, firstValueFrom, of, switchMap, tap } from 'rxjs';
 import { SpinnerComponent } from '../../@core/components/spinner/spinner.component';
 import { Day } from '../../@core/models/day';
 import { DayService } from '../../@core/services/day.service';
@@ -53,12 +53,15 @@ export class WeekComponent {
       toObservable(this.week),
       toObservable(this.disabled),
     ]).pipe(
+      tap(() => this.isLoading.set(true)),
       switchMap(([year, week, disabled]) =>
         disabled ? of(null) : this.dayService.observeWeek(year, week),
       ),
+      tap(() => this.isLoading.set(false)),
     ),
     { rejectErrors: true, initialValue: null },
   );
+  protected readonly isLoading = signal(false);
   protected readonly isSaving = signal(false);
 
   protected async onSubmitContent(day: Day, ngModel: NgModel): Promise<void> {
