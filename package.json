@@ -56,6 +56,6 @@
     "source-map-explorer": "^2.5.3",
     "tsx": "^4.19.0",
     "typescript": "~5.4.2",
-    "typescript-eslint": "8.0.0-alpha.20"
+    "typescript-eslint": "^8.75.0"
   }
 }
