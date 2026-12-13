@@ -1,0 +1,20 @@
+name: Set up project
+description: Set up pnpm and Node.js, then install the dependencies from the lockfile
+
+runs:
+  using: composite
+  steps:
+    # pnpm must be installed before setup-node so the pnpm cache can be resolved;
+    # the version comes from packageManager in package.json
+    - name: Set up pnpm
+      uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+    - name: Set up Node.js
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version-file: .node-version
+        cache: pnpm
+
+    - name: Install dependencies
+      shell: bash
+      run: pnpm install --frozen-lockfile
