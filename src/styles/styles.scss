@@ -1,0 +1,30 @@
+@import "globals";
+@import "bootstrap/scss/bootstrap";
+@import "https://fonts.googleapis.com/css2?family=Rancho&family=Caveat&family=Nanum+Brush+Script&family=Rancho&family=Love+Ya+Like+A+Sister&display=swap";
+
+html {
+  overscroll-behavior: none;
+  --bs-body-font-family: "Love Ya Like A Sister", cursive;
+}
+
+body {
+  transition: background-color 222ms ease-in-out;
+}
+
+.btn-contrast {
+  [data-bs-theme="light"] & {
+    @extend .btn-dark;
+  }
+  [data-bs-theme="dark"] & {
+    @extend .btn-light;
+  }
+}
+
+.btn-outline-contrast {
+  [data-bs-theme="light"] & {
+    @extend .btn-outline-dark;
+  }
+  [data-bs-theme="dark"] & {
+    @extend .btn-outline-light;
+  }
+}

@@ -1,0 +1,40 @@
+<!-- eslint-disable @angular-eslint/template/interactive-supports-focus -->
+<!-- eslint-disable @angular-eslint/template/click-events-have-key-events -->
+
+@for (day of days(); track $index) {
+  <div class="list-group-item">
+    <label
+      class="day-label"
+      [class.text-primary]="+day === +today()"
+      [htmlFor]="'day-content-' + $index"
+    >
+      <div class="day-of-week">
+        {{ +day | date: "EEE" }}
+      </div>
+      <div class="date">
+        {{ +day | date: "d" }}<span class="hyphen">-</span>{{ +day | date: "M" }}
+      </div>
+    </label>
+    @if (!isLoading() && dayData(); as dayData) {
+      <form
+        class="day-content"
+        (submit)="onSubmitContent(dayData[$index], ngModel)"
+        (click)="textarea.focus()"
+      >
+        <textarea
+          #textarea
+          [id]="'day-content-' + $index"
+          class="form-control"
+          name="content"
+          #ngModel="ngModel"
+          [(ngModel)]="dayData[$index].content"
+          (blur)="onSubmitContent(dayData[$index], ngModel)"
+        ></textarea>
+      </form>
+    } @else {
+      <div class="day-content justify-content-center">
+        <wx-spinner />
+      </div>
+    }
+  </div>
+}

@@ -1,0 +1,19 @@
+:host {
+  display: flex;
+  flex-direction: column;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  button {
+    font-size: 1.5rem;
+    text-decoration: none;
+  }
+}
+
+keen-slider {
+  flex: 1;
+}

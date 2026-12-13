@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <title>Weekness</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+    <link rel="manifest" href="app.webmanifest" />
+    <meta name="theme-color" content="#108d87" />
+  </head>
+  <body>
+    <wx-root>
+      <main><div class="spinner"></div></main>
+      <style>
+        main {
+          height: 100dvh;
+          width: 100dvw;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+        }
+        .spinner,
+        .spinner:before,
+        .spinner:after {
+          border-radius: 50%;
+          width: 2.5em;
+          height: 2.5em;
+          animation-fill-mode: both;
+          animation: fade 1.8s infinite ease-in-out;
+        }
+        .spinner {
+          color: #108d87;
+          font-size: 7px;
+          position: relative;
+          text-indent: -9999em;
+          transform: translateZ(0);
+          animation-delay: -0.16s;
+        }
+        .spinner:before,
+        .spinner:after {
+          content: "";
+          position: absolute;
+          top: 0;
+        }
+        .spinner:before {
+          left: -3.5em;
+          animation-delay: -0.32s;
+        }
+        .spinner:after {
+          left: 3.5em;
+        }
+
+        @keyframes fade {
+          0%,
+          80%,
+          100% {
+            box-shadow: 0 2.5em 0 -1.3em;
+          }
+          40% {
+            box-shadow: 0 2.5em 0 0;
+          }
+        }
+      </style>
+    </wx-root>
+    <noscript>Please enable JavaScript to continue using this application.</noscript>
+  </body>
+</html>

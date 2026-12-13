@@ -1,0 +1,24 @@
+:host {
+  width: 100dvw;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+::ng-deep {
+  main {
+    overflow-x: hidden;
+    position: relative;
+    flex: 1;
+
+    > :not(router-outlet) {
+      display: block;
+      height: 100%;
+      width: 100%;
+    }
+
+    > router-outlet {
+      display: none;
+    }
+  }
+}
