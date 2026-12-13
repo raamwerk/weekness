@@ -1,0 +1,79 @@
+name: build & release
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # corepack must be enabled before setup-node so the yarn cache can be resolved
+      - name: enable corepack
+        run: corepack enable
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: yarn
+
+      - name: yarn install
+        run: yarn install --immutable
+
+      - name: ng lint
+        run: yarn ng lint
+
+      - name: ng test
+        run: yarn ng test
+
+      - name: ng build
+        run: yarn ng build
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/browser
+          retention-days: 7
+
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    concurrency:
+      group: firebase-deploy
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: enable corepack
+        run: corepack enable
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: yarn
+
+      - name: yarn install
+        run: yarn install --immutable
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/browser
+
+      # firebase-tools picks up GOOGLE_APPLICATION_CREDENTIALS set by this step
+      - uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+
+      - name: firebase deploy
+        run: yarn firebase deploy --only hosting --non-interactive
