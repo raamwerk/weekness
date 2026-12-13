@@ -7,7 +7,6 @@ import { SharedModule } from '../@core/shared.module';
 
 @Component({
   selector: 'wx-sign-in-page',
-  standalone: true,
   imports: [SharedModule, SpinnerButtonComponent],
   templateUrl: './sign-in.page.html',
   styleUrl: './sign-in.page.scss',

@@ -17,7 +17,6 @@ import KeenSlider, { KeenSliderHooks, KeenSliderInstance, KeenSliderOptions } fr
 
 @Component({
   selector: 'keen-slider',
-  standalone: true,
   imports: [CommonModule],
   templateUrl: './keen-slider.component.html',
   styleUrl: './keen-slider.component.scss',

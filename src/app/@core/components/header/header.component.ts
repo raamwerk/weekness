@@ -4,7 +4,6 @@ import { HeaderContentStore } from './header-content.store';
 
 @Component({
   selector: 'wx-header,header[wxHeader]',
-  standalone: true,
   imports: [SharedModule],
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss',

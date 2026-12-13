@@ -25,7 +25,6 @@ import { WeekComponent } from './week/week.component';
 
 @Component({
   selector: 'wx-week-page',
-  standalone: true,
   imports: [SharedModule, HeaderContentDirective, WeekComponent, KeenSliderComponent],
   templateUrl: './week.page.html',
   styleUrl: './week.page.scss',

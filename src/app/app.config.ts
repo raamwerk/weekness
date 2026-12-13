@@ -4,6 +4,7 @@ import {
   inject,
   isDevMode,
   LOCALE_ID,
+  provideAppInitializer,
   provideZoneChangeDetection,
 } from '@angular/core';
 import {
@@ -25,7 +26,6 @@ import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { provideServiceWorker } from '@angular/service-worker';
 import { ColorModeManager } from './@core/helpers/color-mode-manager';
 import { provide } from './@core/util/provider-builder';
-import { provideAppInitializer } from './@core/util/util';
 import { routes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {

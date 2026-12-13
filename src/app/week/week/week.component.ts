@@ -20,7 +20,6 @@ import { createRange } from '../../@core/util/util';
 
 @Component({
   selector: 'wx-week',
-  standalone: true,
   imports: [SharedModule, SpinnerComponent],
   templateUrl: './week.component.html',
   styleUrl: './week.component.scss',
