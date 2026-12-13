@@ -35,8 +35,7 @@
     "keen-slider": "^6.8.6",
     "luxon": "^3.4.4",
     "rxjs": "~7.8.0",
-    "tslib": "^2.3.0",
-    "zone.js": "~0.15.1"
+    "tslib": "^2.3.0"
   },
   "devDependencies": {
     "@angular-eslint/builder": "22.8.0",

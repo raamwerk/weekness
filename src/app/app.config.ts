@@ -5,7 +5,6 @@ import {
   isDevMode,
   LOCALE_ID,
   provideAppInitializer,
-  provideZoneChangeDetection,
 } from '@angular/core';
 import {
   getAnalytics,
@@ -31,8 +30,6 @@ import { routes } from './app.routes';
 export const appConfig: ApplicationConfig = {
   providers: [
     provide(LOCALE_ID).useValue('nl'),
-    // provideExperimentalZonelessChangeDetection(),
-    provideZoneChangeDetection({ eventCoalescing: true }),
     provideAnimationsAsync(),
     provideRouter(routes, withComponentInputBinding()),
     provideHttpClient(withXhr()),

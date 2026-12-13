@@ -59,7 +59,7 @@ export class WeekPage implements OnDestroy {
   protected readonly icons = { faChevronLeft, faChevronRight };
 
   constructor() {
-    effect(this.manageMenuModal.bind(this), { allowSignalWrites: true });
+    effect(this.manageMenuModal.bind(this));
   }
 
   ngOnDestroy(): void {
