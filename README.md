@@ -18,12 +18,12 @@ Weekness is an installable Progressive Web App built with Angular and Firebase. 
 
 | Area | Technology |
 | --- | --- |
-| Framework | [Angular 18](https://angular.dev/) (standalone components, signals) |
+| Framework | [Angular 22](https://angular.dev/) (standalone components, signals, zoneless) |
 | UI | [Bootstrap 5](https://getbootstrap.com/), [ng-bootstrap](https://ng-bootstrap.github.io/), [Font Awesome](https://fontawesome.com/) |
 | Dates | [Luxon](https://moment.github.io/luxon/) |
 | Backend | [Firebase](https://firebase.google.com/): Authentication, Cloud Firestore, App Check, Analytics, Hosting |
 | Firebase SDK | [AngularFire](https://github.com/angular/angularfire) |
-| Testing | Jasmine with [Web Test Runner](https://modern-web.dev/docs/test-runner/overview/) |
+| Testing | [Vitest](https://vitest.dev/) with jsdom, through the Angular CLI unit-test builder |
 | Linting & formatting | [angular-eslint](https://github.com/angular-eslint/angular-eslint), [Prettier](https://prettier.io/) |
 | Package manager | [pnpm](https://pnpm.io/) |
 
@@ -31,9 +31,8 @@ Weekness is an installable Progressive Web App built with Angular and Firebase. 
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) 22
+- [Node.js](https://nodejs.org/) 24
 - [pnpm](https://pnpm.io/installation). Any recent version works: pnpm switches to the version pinned in the `packageManager` field of `package.json`.
-- Google Chrome, for running the unit tests
 
 ### Install and run
 
@@ -53,14 +52,14 @@ The app is served at <http://localhost:4200/>.
 | `pnpm start` | Start the dev server |
 | `pnpm build` | Create a production build in `dist/browser` |
 | `pnpm build:analyze` | Production build with source maps, opened in `source-map-explorer` |
-| `pnpm test` | Run the unit tests in headless Chrome |
+| `pnpm test` | Run the unit tests with Vitest (watch mode outside CI) |
 | `pnpm lint` | Lint the project |
 | `pnpm lint:fix` | Lint and fix what can be fixed automatically |
 | `pnpm format` | Format the sources in `src` with Prettier |
 
 Before running a script, pnpm checks whether the installed dependencies match the lockfile and installs them if they don't (`verifyDepsBeforeRun` in [`pnpm-workspace.yaml`](pnpm-workspace.yaml)).
 
-In VS Code, the `ng serve` and `ng test` launch configurations start the matching task and attach the debugger.
+In VS Code, the `ng serve` launch configuration starts the dev server and attaches the debugger.
 
 ## Using your own Firebase project
 
