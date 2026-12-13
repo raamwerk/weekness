@@ -124,10 +124,10 @@ scripts/              Development scripts
 
 ## CI/CD
 
-The [`CI/CD`](.github/workflows/ci-cd.yml) workflow runs on every push and pull request to `main`:
+Two workflows run in GitHub Actions:
 
-1. **Lint, test & build** – installs dependencies, checks formatting, then runs lint, the unit tests, and the production build. The build output is uploaded as the `browser-build` artifact.
-2. **Deploy to Firebase Hosting** – only on `main`: deploys that artifact with `firebase deploy --only hosting`.
+- [**CI**](.github/workflows/ci.yml) runs on every pull request to `main`. Its one job, **Lint, test & build**, installs dependencies, checks formatting, then runs lint, the unit tests, and the production build. The build output is uploaded as the `browser-build` artifact.
+- [**Deploy**](.github/workflows/deploy.yml) runs on every push to `main`. It first runs CI as a reusable workflow, then **Deploy to Firebase Hosting** deploys that same artifact with `firebase deploy --only hosting`. Deploy is a separate workflow so it never shows up as a check on pull requests.
 
 Both jobs set up pnpm, Node.js (version from [`.node-version`](.node-version)) and the dependencies with the [`setup`](.github/actions/setup/action.yml) composite action. A new push to a pull request cancels its older run. Actions are pinned to commit hashes, which [Dependabot](.github/dependabot.yml) updates monthly.
 
