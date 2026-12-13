@@ -2,12 +2,12 @@
   "name": "weekness-ngx",
   "version": "0.0.0",
   "private": true,
-  "packageManager": "yarn@4.4.1",
+  "packageManager": "pnpm@12.29.0",
   "scripts": {
-    "start": "yarn && ng serve",
-    "build": "yarn && ng build",
-    "build:analyze": "yarn && ng build --source-map=true && source-map-explorer dist/browser/*.js --no-border-checks",
-    "test": "yarn && ng test",
+    "start": "ng serve",
+    "build": "ng build",
+    "build:analyze": "ng build --source-map=true && source-map-explorer dist/browser/*.js --no-border-checks",
+    "test": "ng test",
     "lint": "ng lint",
     "lint:fix": "ng lint --fix",
     "format": "prettier ./src/**/* -w"
@@ -46,7 +46,8 @@
     "@types/jasmine": "~5.1.0",
     "@types/luxon": "^3.4.2",
     "@web/test-runner": "^0.18.2",
-    "angular-eslint": "18.0.1",
+    "@web/test-runner-core": "^0.13.3",
+    "angular-eslint": "18.4.3",
     "eslint": "^9.3.0",
     "eslint-config-prettier": "^9.1.0",
     "firebase-tools": "^13.15.4",
@@ -55,6 +56,6 @@
     "source-map-explorer": "^2.5.3",
     "tsx": "^4.19.0",
     "typescript": "~5.4.2",
-    "typescript-eslint": "8.0.0-alpha.20"
+    "typescript-eslint": "^8.75.0"
   }
 }

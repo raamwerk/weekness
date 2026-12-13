@@ -1,8 +1,6 @@
 {
   "search.exclude": {
-    "**/node_modules": true,
-    "**/.yarn": true,
-    "**/.pnp.*": true
+    "**/node_modules": true
   },
   "files.exclude": {
     "**/.git": true,
@@ -13,7 +11,6 @@
     "**/Thumbs.db": true,
     ".angular": true,
     ".firebase": true,
-    ".yarn": true,
     "node_modules": true,
     "dist": true,
   },

@@ -1,0 +1,13 @@
+# Install automatically when dependencies are out of date before `pnpm run <script>`
+verifyDepsBeforeRun: install
+
+# Dependencies whose install scripts may run
+allowBuilds:
+  esbuild: true
+  lmdb: true
+  msgpackr-extract: true
+  # not needed:
+  fsevents: false # macOS only, ships a prebuilt binary
+  nice-napi: false # Linux/macOS only, optional for piscina
+  protobufjs: false # version check
+  re2: false # optional for firebase-tools, fails to compile on Windows/Node 24
