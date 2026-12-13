@@ -46,6 +46,7 @@
     "@eslint/js": "^10.0.1",
     "@types/hammerjs": "^2.0.46",
     "@types/luxon": "^3.7.6",
+    "@types/node": "^24.19.5",
     "angular-eslint": "22.8.0",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
