@@ -69,6 +69,7 @@ The emulators use the demo project `demo-weekness`, which cannot reach real Fire
 | `pnpm lint` | Lint the project |
 | `pnpm lint:fix` | Lint and fix what can be fixed automatically |
 | `pnpm format` | Format the sources in `src` with Prettier |
+| `pnpm format:check` | Check that the sources in `src` are formatted |
 
 Before running a script, pnpm checks whether the installed dependencies match the lockfile and installs them if they don't (`verifyDepsBeforeRun` in [`pnpm-workspace.yaml`](pnpm-workspace.yaml)).
 
@@ -123,10 +124,12 @@ scripts/              Development scripts
 
 ## CI/CD
 
-[`.github/workflows/build-release.yml`](.github/workflows/build-release.yml) runs on every push and pull request to `main`:
+The [`CI/CD`](.github/workflows/ci-cd.yml) workflow runs on every push and pull request to `main`:
 
-1. **build** – installs dependencies, then runs lint, the unit tests, and the production build. The build output is uploaded as an artifact.
-2. **deploy** – only for pushes to `main`: deploys the build to Firebase Hosting with `firebase deploy --only hosting`.
+1. **Lint, test & build** – installs dependencies, checks formatting, then runs lint, the unit tests, and the production build. The build output is uploaded as the `browser-build` artifact.
+2. **Deploy to Firebase Hosting** – only on `main`: deploys that artifact with `firebase deploy --only hosting`.
+
+Both jobs set up pnpm, Node.js (version from [`.node-version`](.node-version)) and the dependencies with the [`setup`](.github/actions/setup/action.yml) composite action. A new push to a pull request cancels its older run. Actions are pinned to commit hashes, which [Dependabot](.github/dependabot.yml) updates monthly.
 
 The deploy job runs in the `production` environment and authenticates with a Google Cloud service account. To deploy from a fork, add the service account's JSON key as the `FIREBASE_SERVICE_ACCOUNT` secret of that environment. The service account needs the *Firebase Hosting Admin*, *API Keys Viewer* and *Cloud Run Viewer* roles.
 
@@ -135,6 +138,7 @@ The deploy job runs in the `production` environment and authenticates with a Goo
 Issues and pull requests are welcome. Before opening a pull request, run:
 
 ```sh
+pnpm format:check
 pnpm lint
 pnpm test
 pnpm build

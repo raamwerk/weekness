@@ -1,0 +1,12 @@
+version: 2
+updates:
+  # Keeps the commit hashes of pinned actions up to date, in the workflows and in .github/actions
+  - package-ecosystem: github-actions
+    directories:
+      - /
+      - /.github/actions/*
+    schedule:
+      interval: monthly
+    groups:
+      github-actions:
+        patterns: ["*"]
