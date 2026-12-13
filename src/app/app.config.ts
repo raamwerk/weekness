@@ -22,7 +22,6 @@ import {
 } from '@angular/fire/app-check';
 import { Auth, connectAuthEmulator, getAuth, provideAuth } from '@angular/fire/auth';
 import { connectFirestoreEmulator, getFirestore, provideFirestore } from '@angular/fire/firestore';
-import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { provideServiceWorker } from '@angular/service-worker';
 import { ColorModeManager } from './@core/helpers/color-mode-manager';
@@ -42,7 +41,6 @@ const firebaseOptions: FirebaseOptions = {
 export const appConfig: ApplicationConfig = {
   providers: [
     provide(LOCALE_ID).useValue('nl'),
-    provideAnimationsAsync(),
     provideRouter(routes, withComponentInputBinding()),
     provideHttpClient(withXhr()),
     provideServiceWorker('ngsw-worker.js', {
