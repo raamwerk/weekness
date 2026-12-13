@@ -43,13 +43,26 @@ pnpm start
 
 The app is served at <http://localhost:4200/>.
 
-> **Note:** out of the box the app talks to the production Firebase project of Weekness. Signing in requires an account in that project, and App Check runs in debug mode during development, which requires the debug token to be registered in the Firebase console. To develop against your own backend, see [Using your own Firebase project](#using-your-own-firebase-project).
+> **Note:** out of the box the app talks to the production Firebase project of Weekness. Signing in requires an account in that project, and App Check runs in debug mode during development, which requires the debug token to be registered in the Firebase console. To develop against your own backend, see [Using your own Firebase project](#using-your-own-firebase-project), or use the [local emulators](#local-firebase-emulators).
+
+### Local Firebase emulators
+
+```sh
+pnpm start:emulators
+```
+
+This runs the app against local [Firebase emulators](https://firebase.google.com/docs/emulator-suite) for Authentication and Firestore, so you need no Firebase account, App Check debug token or production data. It needs Java 21 or later.
+
+The script starts the emulators with [`firebase.emulators.json`](firebase.emulators.json), seeds them with [`scripts/seed-emulators.ts`](scripts/seed-emulators.ts) and serves the app with the `emulators` configuration. Sign in with `test@weekness.test` / `weekness-test`. The data is reset every time the script starts. The Emulator UI, at <http://localhost:4000/>, shows the users and documents.
+
+The emulators use the demo project `demo-weekness`, which cannot reach real Firebase services, and [`firestore.emulators.rules`](firestore.emulators.rules), which lets any signed-in user read and write. App Check and Analytics are disabled in this configuration.
 
 ### Scripts
 
 | Command | Description |
 | --- | --- |
 | `pnpm start` | Start the dev server |
+| `pnpm start:emulators` | Start the dev server against seeded local Firebase emulators |
 | `pnpm build` | Create a production build in `dist/browser` |
 | `pnpm build:analyze` | Production build with source maps, opened in `source-map-explorer` |
 | `pnpm test` | Run the unit tests with Vitest (watch mode outside CI) |
@@ -67,7 +80,7 @@ In VS Code, the `ng serve` launch configuration starts the dev server and attach
 2. Enable **Authentication** with the *Email/Password* provider and add a user. The app has no sign-up screen.
 3. Create a **Cloud Firestore** database.
 4. Set up **App Check** with reCAPTCHA Enterprise, and register a debug token for local development.
-5. In `src/app/app.config.ts`, replace the values passed to `initializeApp` with your web app's config, and replace the reCAPTCHA Enterprise site key.
+5. In `src/app/app.config.ts`, replace `firebaseOptions` with your web app's config, and replace the reCAPTCHA Enterprise site key.
 6. In `.firebaserc`, replace the default project ID with your own.
 
 ### Data model

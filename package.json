@@ -5,6 +5,7 @@
   "packageManager": "pnpm@12.29.0",
   "scripts": {
     "start": "ng serve",
+    "start:emulators": "firebase emulators:exec --config firebase.emulators.json --project demo-weekness --ui \"tsx scripts/seed-emulators.ts && ng serve -c emulators\"",
     "build": "ng build",
     "build:analyze": "ng build --source-map=true && source-map-explorer dist/browser/*.js --no-border-checks",
     "test": "ng test",
