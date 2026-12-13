@@ -3,6 +3,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  ErrorHandler,
   inject,
   input,
   numberAttribute,
@@ -11,7 +12,7 @@ import {
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { NgModel } from '@angular/forms';
 import { DateTime } from 'luxon';
-import { combineLatest, filter, firstValueFrom, of, switchMap, tap } from 'rxjs';
+import { catchError, combineLatest, EMPTY, filter, firstValueFrom, of, switchMap, tap } from 'rxjs';
 import { SpinnerComponent } from '../../@core/components/spinner/spinner.component';
 import { Day } from '../../@core/models/day';
 import { DayService } from '../../@core/services/day.service';
@@ -30,6 +31,7 @@ import { createRange } from '../../@core/util/util';
 })
 export class WeekComponent {
   private readonly dayService = inject(DayService);
+  private readonly errorHandler = inject(ErrorHandler);
 
   readonly year = input.required({ transform: numberAttribute });
   readonly week = input.required({ transform: numberAttribute });
@@ -57,8 +59,13 @@ export class WeekComponent {
         disabled ? of(null) : this.dayService.observeWeek(year, week),
       ),
       tap(() => this.isLoading.set(false)),
+      // Report errors and keep the last value, like the removed `rejectErrors` option did
+      catchError(error => {
+        this.errorHandler.handleError(error);
+        return EMPTY;
+      }),
     ),
-    { rejectErrors: true, initialValue: null },
+    { initialValue: null },
   );
   protected readonly isLoading = signal(false);
   protected readonly isSaving = signal(false);
