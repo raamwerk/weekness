@@ -279,6 +279,9 @@ importers:
       '@web/test-runner':
         specifier: ^0.18.2
         version: 0.18.3(supports-color@8.1.1)
+      '@web/test-runner-core':
+        specifier: ^0.13.3
+        version: 0.13.3(supports-color@8.1.1)
       angular-eslint:
         specifier: 18.4.3
         version: 18.4.3(chokidar@3.6.0)(eslint@9.9.1(jiti@1.21.6)(supports-color@8.1.1))(supports-color@8.1.1)(typescript-eslint@8.0.0-alpha.20(eslint@9.9.1(jiti@1.21.6)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@5.4.5))(typescript@5.4.5)
@@ -12169,7 +12172,7 @@ snapshots:
 
   koa-send@5.0.1(supports-color@8.1.1):
     dependencies:
-      debug: 4.3.6(supports-color@8.1.1)
+      debug: 4.4.3(supports-color@8.1.1)
       http-errors: 1.8.1
       resolve-path: 1.4.0
     transitivePeerDependencies:
@@ -12189,7 +12192,7 @@ snapshots:
       content-disposition: 0.5.4
       content-type: 1.0.5
       cookies: 0.9.1
-      debug: 4.3.6(supports-color@8.1.1)
+      debug: 4.4.3(supports-color@8.1.1)
       delegates: 1.0.0
       depd: 2.0.0
       destroy: 1.2.0
@@ -12402,7 +12405,7 @@ snapshots:
 
   make-dir@4.0.0:
     dependencies:
-      semver: 7.6.3
+      semver: 7.8.6
 
   make-fetch-happen@13.0.1(supports-color@8.1.1):
     dependencies:
