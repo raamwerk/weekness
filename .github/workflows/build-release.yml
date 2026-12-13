@@ -16,26 +16,26 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # corepack must be enabled before setup-node so the yarn cache can be resolved
-      - name: enable corepack
-        run: corepack enable
+      # pnpm must be installed before setup-node so the pnpm cache can be resolved;
+      # the version comes from packageManager in package.json
+      - uses: pnpm/action-setup@v6
 
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-          cache: yarn
+          cache: pnpm
 
-      - name: yarn install
-        run: yarn install --immutable
+      - name: pnpm install
+        run: pnpm install --frozen-lockfile
 
       - name: ng lint
-        run: yarn ng lint
+        run: pnpm ng lint
 
       - name: ng test
-        run: yarn ng test
+        run: pnpm ng test
 
       - name: ng build
-        run: yarn ng build
+        run: pnpm ng build
 
       - uses: actions/upload-artifact@v7
         with:
@@ -54,16 +54,15 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: enable corepack
-        run: corepack enable
+      - uses: pnpm/action-setup@v6
 
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-          cache: yarn
+          cache: pnpm
 
-      - name: yarn install
-        run: yarn install --immutable
+      - name: pnpm install
+        run: pnpm install --frozen-lockfile
 
       - uses: actions/download-artifact@v8
         with:
@@ -76,4 +75,4 @@ jobs:
           credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
 
       - name: firebase deploy
-        run: yarn firebase deploy --only hosting --non-interactive
+        run: pnpm firebase deploy --only hosting --non-interactive

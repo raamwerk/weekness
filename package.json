@@ -2,12 +2,12 @@
   "name": "weekness-ngx",
   "version": "0.0.0",
   "private": true,
-  "packageManager": "yarn@4.4.1",
+  "packageManager": "pnpm@12.29.0",
   "scripts": {
-    "start": "yarn && ng serve",
-    "build": "yarn && ng build",
-    "build:analyze": "yarn && ng build --source-map=true && source-map-explorer dist/browser/*.js --no-border-checks",
-    "test": "yarn && ng test",
+    "start": "ng serve",
+    "build": "ng build",
+    "build:analyze": "ng build --source-map=true && source-map-explorer dist/browser/*.js --no-border-checks",
+    "test": "ng test",
     "lint": "ng lint",
     "lint:fix": "ng lint --fix",
     "format": "prettier ./src/**/* -w"

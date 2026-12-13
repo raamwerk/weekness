@@ -25,26 +25,21 @@ Weekness is an installable Progressive Web App built with Angular and Firebase. 
 | Firebase SDK | [AngularFire](https://github.com/angular/angularfire) |
 | Testing | Jasmine with [Web Test Runner](https://modern-web.dev/docs/test-runner/overview/) |
 | Linting & formatting | [angular-eslint](https://github.com/angular-eslint/angular-eslint), [Prettier](https://prettier.io/) |
-| Package manager | [Yarn 4](https://yarnpkg.com/) via Corepack |
+| Package manager | [pnpm](https://pnpm.io/) |
 
 ## Getting started
 
 ### Prerequisites
 
 - [Node.js](https://nodejs.org/) 22
-- Corepack, to get the Yarn version pinned in `package.json`:
-
-  ```sh
-  corepack enable
-  ```
-
+- [pnpm](https://pnpm.io/installation). Any recent version works: pnpm switches to the version pinned in the `packageManager` field of `package.json`.
 - Google Chrome, for running the unit tests
 
 ### Install and run
 
 ```sh
-yarn install
-yarn start
+pnpm install
+pnpm start
 ```
 
 The app is served at <http://localhost:4200/>.
@@ -55,13 +50,15 @@ The app is served at <http://localhost:4200/>.
 
 | Command | Description |
 | --- | --- |
-| `yarn start` | Install dependencies and start the dev server |
-| `yarn build` | Install dependencies and create a production build in `dist/browser` |
-| `yarn build:analyze` | Production build with source maps, opened in `source-map-explorer` |
-| `yarn test` | Install dependencies and run the unit tests in headless Chrome |
-| `yarn lint` | Lint the project |
-| `yarn lint:fix` | Lint and fix what can be fixed automatically |
-| `yarn format` | Format the sources in `src` with Prettier |
+| `pnpm start` | Start the dev server |
+| `pnpm build` | Create a production build in `dist/browser` |
+| `pnpm build:analyze` | Production build with source maps, opened in `source-map-explorer` |
+| `pnpm test` | Run the unit tests in headless Chrome |
+| `pnpm lint` | Lint the project |
+| `pnpm lint:fix` | Lint and fix what can be fixed automatically |
+| `pnpm format` | Format the sources in `src` with Prettier |
+
+Before running a script, pnpm checks whether the installed dependencies match the lockfile and installs them if they don't (`verifyDepsBeforeRun` in [`pnpm-workspace.yaml`](pnpm-workspace.yaml)).
 
 In VS Code, the `ng serve` and `ng test` launch configurations start the matching task and attach the debugger.
 
@@ -126,9 +123,9 @@ The deploy job runs in the `production` environment and authenticates with a Goo
 Issues and pull requests are welcome. Before opening a pull request, run:
 
 ```sh
-yarn lint
-yarn test
-yarn build
+pnpm lint
+pnpm test
+pnpm build
 ```
 
 The same checks run automatically on every pull request.

@@ -1,0 +1,12 @@
+# Install automatically when dependencies are out of date before `pnpm run <script>`
+verifyDepsBeforeRun: install
+
+# Dependencies whose install scripts may run
+allowBuilds:
+  esbuild: true
+  lmdb: true
+  msgpackr-extract: true
+  # not needed: telemetry/version checks, and an optional native module that firebase-tools works without
+  nx: false
+  protobufjs: false
+  re2: false
