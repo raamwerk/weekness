@@ -1,6 +1,5 @@
 /* eslint-disable @angular-eslint/component-selector */
 
-import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -17,8 +16,7 @@ import KeenSlider, { KeenSliderHooks, KeenSliderInstance, KeenSliderOptions } fr
 
 @Component({
   selector: 'keen-slider',
-  standalone: true,
-  imports: [CommonModule],
+  imports: [],
   templateUrl: './keen-slider.component.html',
   styleUrl: './keen-slider.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

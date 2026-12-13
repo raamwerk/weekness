@@ -10,12 +10,9 @@ export class HeaderContentDirective {
   readonly template = inject(TemplateRef);
 
   constructor() {
-    effect(
-      onCleanup => {
-        this.store.add(this);
-        onCleanup(() => this.store.remove(this));
-      },
-      { allowSignalWrites: true },
-    );
+    effect(onCleanup => {
+      this.store.add(this);
+      onCleanup(() => this.store.remove(this));
+    });
   }
 }

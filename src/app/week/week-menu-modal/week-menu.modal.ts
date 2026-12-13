@@ -21,7 +21,6 @@ export const WEEK_MENU_MODAL_OPTIONS: NgbModalOptions = {
 
 @Component({
   selector: 'wx-week-menu-modal',
-  standalone: true,
   imports: [SharedModule, CalendarComponent],
   templateUrl: './week-menu.modal.html',
   styleUrl: './week-menu.modal.scss',

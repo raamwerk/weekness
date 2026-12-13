@@ -1,13 +1,4 @@
-import {
-  APP_INITIALIZER,
-  EnvironmentProviders,
-  inject,
-  InjectionToken,
-  Injector,
-  makeEnvironmentProviders,
-  runInInjectionContext,
-  Type,
-} from '@angular/core';
+import { inject, InjectionToken, Type } from '@angular/core';
 import {
   collection,
   CollectionReference,
@@ -15,7 +6,6 @@ import {
   Firestore,
   FirestoreDataConverter,
 } from '@angular/fire/firestore';
-import { Observable } from 'rxjs';
 
 export interface CreateRangeOptions {
   start?: number;
@@ -37,21 +27,6 @@ export function instanceOf<T>(type: Type<T>): (value: unknown) => value is T {
 
 export function $with<T, R>(value: T, action: (value: T) => R): R {
   return action(value);
-}
-
-export function provideAppInitializer(
-  initializer: () => Observable<unknown> | Promise<unknown> | void,
-): EnvironmentProviders {
-  return makeEnvironmentProviders([
-    {
-      provide: APP_INITIALIZER,
-      multi: true,
-      useFactory: () => {
-        const injector = inject(Injector);
-        return () => runInInjectionContext(injector, initializer);
-      },
-    },
-  ]);
 }
 
 export function createInjectableCollection<AppModelType, DbModelType extends DocumentData>(

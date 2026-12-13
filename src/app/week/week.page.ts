@@ -1,4 +1,3 @@
-import { DOCUMENT } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -11,6 +10,7 @@ import {
   signal,
   untracked,
   viewChild,
+  DOCUMENT,
 } from '@angular/core';
 import { Router } from '@angular/router';
 import { faChevronLeft, faChevronRight } from '@fortawesome/free-solid-svg-icons';
@@ -25,7 +25,6 @@ import { WeekComponent } from './week/week.component';
 
 @Component({
   selector: 'wx-week-page',
-  standalone: true,
   imports: [SharedModule, HeaderContentDirective, WeekComponent, KeenSliderComponent],
   templateUrl: './week.page.html',
   styleUrl: './week.page.scss',
@@ -60,7 +59,7 @@ export class WeekPage implements OnDestroy {
   protected readonly icons = { faChevronLeft, faChevronRight };
 
   constructor() {
-    effect(this.manageMenuModal.bind(this), { allowSignalWrites: true });
+    effect(this.manageMenuModal.bind(this));
   }
 
   ngOnDestroy(): void {

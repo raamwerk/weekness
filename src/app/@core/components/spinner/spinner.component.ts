@@ -3,7 +3,6 @@ import { SharedModule } from '../../shared.module';
 
 @Component({
   selector: 'wx-spinner',
-  standalone: true,
   imports: [SharedModule],
   templateUrl: './spinner.component.html',
   styleUrl: './spinner.component.scss',

@@ -9,5 +9,7 @@ allowBuilds:
   # not needed:
   fsevents: false # macOS only, ships a prebuilt binary
   nice-napi: false # Linux/macOS only, optional for piscina
+  "@parcel/watcher": false # ships prebuilt binaries via optional deps
+  "@firebase/util": false # postinstall only reads FIREBASE_WEBAPP_CONFIG for auto-init
   protobufjs: false # version check
   re2: false # optional for firebase-tools, fails to compile on Windows/Node 24

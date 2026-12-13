@@ -14,7 +14,6 @@ import { createRange } from '../../../@core/util/util';
 
 @Component({
   selector: 'wx-calendar',
-  standalone: true,
   imports: [SharedModule],
   templateUrl: './calendar.component.html',
   styleUrl: './calendar.component.scss',
