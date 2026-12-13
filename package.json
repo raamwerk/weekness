@@ -5,7 +5,7 @@
   "packageManager": "pnpm@12.29.0",
   "scripts": {
     "start": "ng serve",
-    "start:emulators": "firebase emulators:exec --config firebase.emulators.json --project demo-weekness --ui \"tsx scripts/seed-emulators.ts && ng serve -c emulators\"",
+    "start:emulators": "firebase emulators:exec --config firebase.emulators.json --project demo-weekness --ui \"node scripts/seed-emulators.mts && ng serve -c emulators\"",
     "build": "ng build",
     "build:analyze": "ng build --source-map=true && source-map-explorer dist/browser/*.js --no-border-checks",
     "test": "ng test",
@@ -53,7 +53,6 @@
     "jsdom": "^31.2.0",
     "prettier": "^3.10.2",
     "source-map-explorer": "^2.5.3",
-    "tsx": "^4.23.15",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.75.0",
     "vitest": "^5.1.2"

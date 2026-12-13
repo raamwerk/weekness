@@ -53,7 +53,7 @@ pnpm start:emulators
 
 This runs the app against local [Firebase emulators](https://firebase.google.com/docs/emulator-suite) for Authentication and Firestore, so you need no Firebase account, App Check debug token or production data. It needs Java 21 or later.
 
-The script starts the emulators with [`firebase.emulators.json`](firebase.emulators.json), seeds them with [`scripts/seed-emulators.ts`](scripts/seed-emulators.ts) and serves the app with the `emulators` configuration. Sign in with `test@weekness.test` / `weekness-test`. The data is reset every time the script starts. The Emulator UI, at <http://localhost:4000/>, shows the users and documents.
+The script starts the emulators with [`firebase.emulators.json`](firebase.emulators.json), seeds them with [`scripts/seed-emulators.mts`](scripts/seed-emulators.mts) and serves the app with the `emulators` configuration. Sign in with `test@weekness.test` / `weekness-test`. The data is reset every time the script starts. The Emulator UI, at <http://localhost:4000/>, shows the users and documents.
 
 The emulators use the demo project `demo-weekness`, which cannot reach real Firebase services, and [`firestore.emulators.rules`](firestore.emulators.rules), which lets any signed-in user read and write. App Check and Analytics are disabled in this configuration.
 
