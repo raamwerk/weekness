@@ -9,6 +9,5 @@ allowBuilds:
   # not needed:
   fsevents: false # macOS only, ships a prebuilt binary
   nice-napi: false # Linux/macOS only, optional for piscina
-  nx: false # telemetry
   protobufjs: false # version check
   re2: false # optional for firebase-tools, fails to compile on Windows/Node 24
